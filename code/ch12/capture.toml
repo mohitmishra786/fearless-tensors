@@ -1,0 +1,25 @@
+# What tools/capture.py stores under results/ch12.
+[[run]]
+bin = "scores"
+
+[[run]]
+bin = "shapes"
+
+[[run]]
+bin = "square"
+
+[[run]]
+bin = "large_norm"
+
+[[compile_fail]]
+name = "in_place"
+code = "E0502"
+lines = 11
+
+[[asm]]
+name = "cut_if"
+function = "cut_if_alone"
+package = "ch12"
+cpu = "x86-64-v3"
+from = '^\.L2:'
+until = 'cmp +rcx, r8'

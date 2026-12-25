@@ -1,0 +1,6 @@
+32 x 32 sums of 512 products of 8-bit integers, 524,288 in all
+rustc nightly-2026-12-20, profile release, one thread
+
+multiplications per cycle  Xeon 6975P-C  EPYC 9V45
+library, VNNI                         8          9
+AMX                                 344          -

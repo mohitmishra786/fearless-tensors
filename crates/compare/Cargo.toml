@@ -1,0 +1,27 @@
+[package]
+name = "compare"
+description = "Matrix products of other libraries, for a comparison"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Both need a library that Cargo cannot fetch, so they are off by default.
+# OpenBLAS comes from the system, for example from libopenblas-dev.
+openblas = []
+# The C library is fetched by tools/fetch-c-library.sh and built by build.rs.
+c = ["dep:cc"]
+
+[dependencies]
+bench.workspace = true
+faer = { version = "0.24.4", default-features = false, features = ["std", "rayon"] }
+matrixmultiply = { version = "0.3.11", features = ["threading"] }
+tensor.workspace = true
+
+[build-dependencies]
+cc = { version = "1.16.0", optional = true }
+
+[lints]
+workspace = true

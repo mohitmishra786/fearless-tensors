@@ -1,0 +1,3 @@
+5
+thread 'main' panicked at code/ch05/src/bin/trace_overflow.rs:8:13:
+attempt to multiply with overflow

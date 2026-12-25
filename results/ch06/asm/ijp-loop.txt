@@ -1,0 +1,14 @@
+.L3:
+    lea          r10, [r15 + rbp]
+    cmp          r10, rdx
+    jae          .L5
+    cmp          r11, r8
+    jae          .L8
+    movss        xmm0, dword ptr [rax + 4*rbp]
+    mulss        xmm0, dword ptr [rcx + 4*r11]
+    addss        xmm0, dword ptr [r9 + 4*rbx]
+    inc          rbp
+    movss        dword ptr [r9 + 4*rbx], xmm0
+    add          r11, rdi
+    cmp          rdi, rbp
+    jne          .L3

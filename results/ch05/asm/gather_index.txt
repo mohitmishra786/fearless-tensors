@@ -1,0 +1,23 @@
+gather_index:
+    test         rcx, rcx
+    je           .L2
+    shl          rcx, 2
+    xor          eax, eax
+    xor          r9d, r9d
+.L1:
+    mov          r8d, dword ptr [rdx + r9]
+    cmp          rsi, r8
+    jbe          .L3
+    add          eax, dword ptr [rdi + 4*r8]
+    add          r9, 4
+    cmp          rcx, r9
+    jne          .L1
+    ret
+.L2:
+    xor          eax, eax
+    ret
+.L3:
+    push         rax
+    lea          rdx, [rip + .Ldata20]
+    mov          rdi, r8
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

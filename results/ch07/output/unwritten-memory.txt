@@ -1,0 +1,7 @@
+Uninitialized memory occurred at alloc1[0xc..0x10], in this allocation:
+alloc1 (Rust heap, size: 32, align: 4) {
+    0x00 │ 00 00 80 3f 00 00 00 40 00 00 40 40 __ __ __ __ │
+     ...?...@..@@░░░░
+    0x10 │ 00 00 80 40 00 00 a0 40 00 00 c0 40 __ __ __ __ │
+     ...@...@...@░░░░
+}

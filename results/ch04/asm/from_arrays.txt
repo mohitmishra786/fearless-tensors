@@ -1,0 +1,16 @@
+.L1:
+    uzp2         v0.4s, v20.4s, v7.4s
+    zip1         v1.4s, v16.4s, v6.4s
+    stp          q9, q28, [sp]
+    trn1         v2.4s, v16.4s, v6.4s
+    zip2         v5.4s, v16.4s, v6.4s
+    stp          q27, q30, [sp, #32]
+    zip1         v14.4s, v20.4s, v7.4s
+    trn2         v4.4s, v20.4s, v7.4s
+    ldr          q8, [sp, #304]
+    zip2         v3.4s, v20.4s, v7.4s
+    zip1         v17.4s, v22.4s, v25.4s
+    uzp2         v6.4s, v0.4s, v20.4s
+    uzp2         v0.4s, v29.4s, v18.4s
+    subs         x9, x9, #1
+    ext          v24.16b, v16.16b, v1.16b, #8

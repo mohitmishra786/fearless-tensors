@@ -1,0 +1,51 @@
+sum_index:
+    test         rdi, rdi
+    je           .L1
+    lea          rax, [rdi - 1]
+    cmp          rdx, rax
+    jbe          .L7
+    mov          eax, edi
+    and          eax, 7
+    cmp          rdi, 8
+    jae          .L2
+    xorps        xmm0, xmm0
+    xor          ecx, ecx
+    jmp          .L4
+.L1:
+    xorps        xmm0, xmm0
+    ret
+.L2:
+    and          rdi, -8
+    xorps        xmm0, xmm0
+    xor          ecx, ecx
+.L3:
+    addss        xmm0, dword ptr [rsi + 4*rcx]
+    addss        xmm0, dword ptr [rsi + 4*rcx + 4]
+    addss        xmm0, dword ptr [rsi + 4*rcx + 8]
+    addss        xmm0, dword ptr [rsi + 4*rcx + 12]
+    addss        xmm0, dword ptr [rsi + 4*rcx + 16]
+    addss        xmm0, dword ptr [rsi + 4*rcx + 20]
+    addss        xmm0, dword ptr [rsi + 4*rcx + 24]
+    addss        xmm0, dword ptr [rsi + 4*rcx + 28]
+    add          rcx, 8
+    cmp          rdi, rcx
+    jne          .L3
+    test         rax, rax
+    je           .L6
+.L4:
+    lea          rcx, [rsi + 4*rcx]
+    xor          edx, edx
+.L5:
+    addss        xmm0, dword ptr [rcx + 4*rdx]
+    inc          rdx
+    cmp          rax, rdx
+    jne          .L5
+.L6:
+    ret
+.L7:
+    push         rax
+    lea          rax, [rip + .Ldata48]
+    mov          rdi, rdx
+    mov          rsi, rdx
+    mov          rdx, rax
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

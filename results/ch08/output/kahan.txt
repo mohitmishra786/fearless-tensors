@@ -1,0 +1,4 @@
+expected     101000000
+one sum      100000000
+kahan        101000000
+algebraic    100875000

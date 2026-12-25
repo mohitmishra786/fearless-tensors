@@ -1,0 +1,7 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+cycles per element  AMD EPYC 7763  Neoverse-N2
+two loops                    0.30         0.25
+elements(x), for             4.13         2.31
+elements(x), fold            0.20         0.25
+View::iter, fold            12.03        12.03

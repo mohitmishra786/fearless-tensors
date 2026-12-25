@@ -1,0 +1,7 @@
+whole [4, 6] as [8, 3]: strides [3, 1]
+whole [4, 6] as [2, 2, 6]: strides [12, 6, 1]
+transposed [6, 4] as [8, 3]: this shape needs a copy of the elements
+transposed [6, 4] as [2, 3, 2, 2]: strides [3, 1, 12, 6]
+left half [4, 3] as [12]: this shape needs a copy of the elements
+left half [4, 3] as [2, 2, 3]: strides [12, 6, 1]
+left half [4, 3] as [5, 2]: 12 elements needed, 10 found

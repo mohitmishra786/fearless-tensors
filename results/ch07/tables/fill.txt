@@ -1,0 +1,7 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+cycles per element  AMD EPYC 7763  large  Neoverse-N2  large
+zeros first                  0.70   1.35         0.48   1.24
+extended                     0.59   1.10         0.43   0.97
+MaybeUninit                  0.57   1.07         0.43   1.12
+used again                   0.55   1.10         0.41   1.01

@@ -1,0 +1,134 @@
+tile:
+    push         r14
+    push         rbx
+    push         rax
+    cmp          rdx, r8
+    ja           .L5
+    mov          rax, r8
+    sub          rax, rsi
+    jb           .L9
+    cmp          rdx, rax
+    ja           .L6
+    lea          r10, [rsi + rsi]
+    mov          rax, r8
+    sub          rax, r10
+    jb           .L7
+    cmp          rdx, rax
+    ja           .L6
+    lea          r11, [rsi + 2*rsi]
+    mov          rax, r8
+    sub          rax, r11
+    jb           .L8
+    cmp          rdx, rax
+    ja           .L6
+    test         rsi, rsi
+    je           .L10
+    test         rdx, rdx
+    je           .L2
+    mov          rax, qword ptr [rsp + 32]
+    lea          r8, [rcx + 4*r10]
+    lea          r10, [rcx + 4*rsi]
+    lea          r11, [rcx + 4*r11]
+    xorps        xmm0, xmm0
+    xor          ebx, ebx
+    xorps        xmm1, xmm1
+    xorps        xmm2, xmm2
+    xorps        xmm3, xmm3
+    xorps        xmm4, xmm4
+    xorps        xmm5, xmm5
+    xorps        xmm6, xmm6
+    xorps        xmm7, xmm7
+.L1:
+    test         rax, rax
+    je           .L3
+    cmp          rax, rsi
+    mov          r14, rsi
+    cmovb        r14, rax
+    cmp          r14, 8
+    jb           .L4
+    movss        xmm10, dword ptr [rcx + 4*rbx]
+    shufps       xmm10, xmm10, 0
+    movups       xmm9, xmmword ptr [r9]
+    movups       xmm8, xmmword ptr [r9 + 16]
+    movaps       xmm11, xmm10
+    mulps        xmm11, xmm9
+    addps        xmm0, xmm11
+    mulps        xmm10, xmm8
+    addps        xmm1, xmm10
+    movss        xmm10, dword ptr [r10 + 4*rbx]
+    shufps       xmm10, xmm10, 0
+    movaps       xmm11, xmm10
+    mulps        xmm11, xmm9
+    addps        xmm2, xmm11
+    mulps        xmm10, xmm8
+    addps        xmm3, xmm10
+    movss        xmm10, dword ptr [r8 + 4*rbx]
+    shufps       xmm10, xmm10, 0
+    movaps       xmm11, xmm10
+    mulps        xmm11, xmm9
+    addps        xmm4, xmm11
+    movss        xmm11, dword ptr [r11 + 4*rbx]
+    inc          rbx
+    sub          rax, r14
+    lea          r9, [r9 + 4*r14]
+    mulps        xmm10, xmm8
+    addps        xmm5, xmm10
+    shufps       xmm11, xmm11, 0
+    mulps        xmm9, xmm11
+    addps        xmm6, xmm9
+    mulps        xmm11, xmm8
+    addps        xmm7, xmm11
+    cmp          rdx, rbx
+    jne          .L1
+    jmp          .L3
+.L2:
+    xorps        xmm0, xmm0
+    xorps        xmm1, xmm1
+    xorps        xmm2, xmm2
+    xorps        xmm3, xmm3
+    xorps        xmm4, xmm4
+    xorps        xmm5, xmm5
+    xorps        xmm6, xmm6
+    xorps        xmm7, xmm7
+.L3:
+    movups       xmmword ptr [rdi], xmm0
+    movups       xmmword ptr [rdi + 16], xmm1
+    movups       xmmword ptr [rdi + 32], xmm2
+    movups       xmmword ptr [rdi + 48], xmm3
+    movups       xmmword ptr [rdi + 64], xmm4
+    movups       xmmword ptr [rdi + 80], xmm5
+    movups       xmmword ptr [rdi + 96], xmm6
+    movups       xmmword ptr [rdi + 112], xmm7
+    add          rsp, 8
+    pop          rbx
+    pop          r14
+    ret
+.L4:
+    lea          rdi, [rip + .Ldata7]
+    lea          rdx, [rip + .Ldata8]
+    mov          esi, 12
+    call         qword ptr [rip + core::option::expect_failed]
+.L5:
+    mov          rax, r8
+.L6:
+    lea          rcx, [rip + .Ldata4]
+    xor          edi, edi
+    mov          rsi, rdx
+    mov          rdx, rax
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L7:
+    mov          rsi, r10
+    jmp          .L9
+.L8:
+    mov          rsi, r11
+.L9:
+    lea          rcx, [rip + .Ldata5]
+    mov          rdi, rsi
+    mov          rsi, r8
+    mov          rdx, r8
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L10:
+    lea          rdi, [rip + .Ldata0]
+    lea          rdx, [rip + .Ldata6]
+    mov          esi, 55
+    call         qword ptr [rip + core::panicking::panic_fmt]

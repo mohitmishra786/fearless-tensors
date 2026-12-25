@@ -1,0 +1,10 @@
+AMD EPYC 7763
+rustc 1.100.1, target-cpu generic, profile release
+
+of 100 calls       us
+fastest           970
+lower quartile    978
+median            978
+upper quartile    985
+mean              989
+slowest         1,714

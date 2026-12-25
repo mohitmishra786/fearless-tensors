@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `*x` as immutable because it is also
+    borrowed as mutable
+ --> code/ch12/compile_fail/in_place.rs:7:14
+  |
+6 |     let to = x.view_mut();
+  |              - mutable borrow occurs here
+7 |     zip_with(x.view(), x.view(), to, |a, b| a + b)
+  |              ^                   -- mutable borrow later used here
+  |              |
+  |              immutable borrow occurs here
+
+error[E0502]: cannot borrow `*x` as immutable because it is also
+    borrowed as mutable

@@ -1,0 +1,10 @@
+tokens per second, 100 tokens after an empty prompt
+AMD EPYC 7763, Neoverse-N2, Apple M1
+the C compiler of the runner; OpenMP: 4 threads
+
+run.c, options                EPYC  Neoverse   M1
+-O3                             81       113   95
+-Ofast                         269       424  585
+-Ofast -march=native           348       476  595
+the same, with OpenMP          926     1,370    -
+the same, idle threads sleep   402       552    -

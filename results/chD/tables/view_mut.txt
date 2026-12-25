@@ -1,0 +1,33 @@
+view_mut.rs
+
+ViewMut: 2 unsafe impls
+  needs   by promise 3 a view is the only way to its elements, like a
+          `&'a mut [T]`, which is `Send` when `T` is.
+  needs   a shared `ViewMut` only gives out `&T`. So it is like a `&&mut
+          [T]`, which may go to other threads when `T` is `Sync`.
+  who     `ViewMut::new` checks the layout, and the fields are private
+  gain    not speed: threads write to parts of one tensor (chapter 10)
+get: block
+  needs   promise 1 makes the pointer valid. The result borrows `self`,
+          so nobody can write through this view meanwhile, and by
+          promise 3 nobody else can.
+get_mut: block
+  needs   as in `get`, and the result borrows `self` for itself alone,
+          so this is the only reference to the element.
+row_mut: block
+  needs   every position in the range belongs to an element of this
+          view, so promises 1 and 3 hold for the whole slice.
+  who     `ViewMut::new` checks the layout, and the fields are private
+  gain    0.43 cycles for an element in whole rows, and 2.62 one by one
+          (chapter 5)
+view: block
+  needs   every position in the range belongs to an element of this
+          view. The slice borrows `self`, so nobody writes to it.
+  who     `ViewMut::new` checks the layout, and the fields are private
+  gain    the result can be read by every function for a `View`
+next: block
+  needs   promise 1 makes the pointer valid for 'a. Each call has
+          another index, so by promise 2 each reference that this
+          iterator gives out leads to another element.
+  who     `ViewMut::new` checks the layout, and the fields are private
+  gain    not speed: threads write to parts of one tensor (chapter 10)

@@ -1,0 +1,12 @@
+times as fast as one thread
+EPYC: AMD EPYC 7763, 2 cores, 4 threads
+Neoverse: Neoverse-N2, 4 cores, 4 threads
+rustc 1.100.1, target-cpu generic, profile release
+
+n     EPYC, 2 threads     3     4  Neoverse, 2 threads     3     4
+64               1.16  1.24  1.20                 1.28  1.51  1.74
+128              1.61  1.32  1.36                 1.66  2.24  3.02
+256              1.71  1.93  1.86                 1.87  2.58  3.36
+512              1.87  1.94  1.94                 1.91  2.75  3.73
+1040             1.87  1.96  1.99                 1.94  2.79  3.83
+2064             1.94  2.03  2.05                 1.82  2.74  3.80

@@ -1,0 +1,5 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+cycles per element, 256 x 1024  AMD EPYC 7763  Neoverse-N2
+along rows, as for b                     1.57         1.37
+along columns, as for a                  1.29         1.39

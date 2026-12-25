@@ -1,0 +1,2 @@
+thread 'main' panicked at code/ch01/src/bin/overflow.rs:11:17:
+attempt to multiply with overflow

@@ -1,0 +1,15 @@
+error[E0277]: `Cell<f32>` cannot be shared between threads safely
+  --> code/ch02/compile_fail/cell_threads.rs:11:17
+   |
+11 |         s.spawn(|| cells[1].set(1.0));
+   |           ----- ^^^^^^^^^^^^^^^^^^^^ `Cell<f32>` cannot be shared
+   |                                    between threads safely
+   |           |
+   |           required by a bound introduced by this call
+   |
+   = help: within `[Cell<f32>]`, the trait `Sync` is not implemented for
+           `Cell<f32>`
+   = note: if you want to do aliasing and mutation between multiple
+           threads, use `std::sync::RwLock`
+   = note: required because it appears within the type `[Cell<f32>]`
+   = note: required for `&[Cell<f32>]` to implement `Send`

@@ -1,0 +1,61 @@
+gather:
+    push         rax
+    cmp          qword ptr [rdi + 16], rdx
+    ja           .L6
+    mov          rax, qword ptr [rdi + 8]
+    test         rax, rax
+    je           .L5
+    mov          rcx, qword ptr [rdi]
+    dec          rax
+    movabs       r8, 4611686018427387903
+    and          r8, rax
+    lea          rdi, [r8 + 1]
+    mov          edx, edi
+    and          edx, 7
+    xor          eax, eax
+    cmp          r8, 7
+    jb           .L2
+    and          rdi, -8
+    xor          eax, eax
+.L1:
+    mov          r8d, dword ptr [rcx]
+    mov          r9d, dword ptr [rcx + 4]
+    add          eax, dword ptr [rsi + 4*r8]
+    add          eax, dword ptr [rsi + 4*r9]
+    mov          r8d, dword ptr [rcx + 8]
+    add          eax, dword ptr [rsi + 4*r8]
+    mov          r8d, dword ptr [rcx + 12]
+    add          eax, dword ptr [rsi + 4*r8]
+    mov          r8d, dword ptr [rcx + 16]
+    add          eax, dword ptr [rsi + 4*r8]
+    mov          r8d, dword ptr [rcx + 20]
+    add          eax, dword ptr [rsi + 4*r8]
+    mov          r8d, dword ptr [rcx + 24]
+    add          eax, dword ptr [rsi + 4*r8]
+    mov          r8d, dword ptr [rcx + 28]
+    add          rcx, 32
+    add          eax, dword ptr [rsi + 4*r8]
+    add          rdi, -8
+    jne          .L1
+    test         rdx, rdx
+    je           .L4
+.L2:
+    xor          edi, edi
+.L3:
+    mov          r8d, dword ptr [rcx + 4*rdi]
+    add          eax, dword ptr [rsi + 4*r8]
+    inc          rdi
+    cmp          rdx, rdi
+    jne          .L3
+.L4:
+    pop          rcx
+    ret
+.L5:
+    xor          eax, eax
+    pop          rcx
+    ret
+.L6:
+    lea          rdi, [rip + .Ldata49]
+    lea          rdx, [rip + .Ldata51]
+    mov          esi, 39
+    call         qword ptr [rip + core::panicking::panic]

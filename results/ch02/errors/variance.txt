@@ -1,0 +1,14 @@
+error[E0597]: `made` does not live long enough
+  --> code/ch02/compile_fail/variance.rs:16:50
+   |
+12 |     let mut names: [&'static str; 2] = ["price", "weight"];
+   |                    ----------------- type annotation requires that
+   |                                    `made` is borrowed for `'static`
+...
+15 |         let made = String::from("size");
+   |             ---- binding `made` declared here
+16 |         store(ViewMut::new(&mut names, layout)?, &made);
+   |                                                  ^^^^^ borrowed
+   |                                    value does not live long enough
+17 |     } // `made` is freed here
+   |     - `made` dropped here while still borrowed

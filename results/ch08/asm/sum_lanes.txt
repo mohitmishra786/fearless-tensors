@@ -1,0 +1,108 @@
+sum_lanes:
+    lea          rax, [4*rsi]
+    mov          rcx, rax
+    and          rcx, -32
+    je           .L2
+    lea          r8, [rax - 32]
+    mov          r9d, r8d
+    shr          r9d, 5
+    inc          r9d
+    and          r9d, 7
+    je           .L3
+    shl          r9d, 5
+    xorps        xmm1, xmm1
+    mov          rdx, rdi
+    xorps        xmm0, xmm0
+.L1:
+    movups       xmm2, xmmword ptr [rdx]
+    addps        xmm1, xmm2
+    movups       xmm2, xmmword ptr [rdx + 16]
+    addps        xmm0, xmm2
+    add          rdx, 32
+    add          r9, -32
+    jne          .L1
+    cmp          r8, 224
+    jae          .L4
+    jmp          .L6
+.L2:
+    xorps        xmm0, xmm0
+    and          rax, 28
+    jne          .L7
+    jmp          .L9
+.L3:
+    xorps        xmm1, xmm1
+    mov          rdx, rdi
+    xorps        xmm0, xmm0
+    cmp          r8, 224
+    jb           .L6
+.L4:
+    add          rcx, rdi
+.L5:
+    movups       xmm2, xmmword ptr [rdx]
+    addps        xmm2, xmm1
+    movups       xmm1, xmmword ptr [rdx + 16]
+    addps        xmm1, xmm0
+    movups       xmm0, xmmword ptr [rdx + 32]
+    addps        xmm0, xmm2
+    movups       xmm2, xmmword ptr [rdx + 48]
+    addps        xmm2, xmm1
+    movups       xmm1, xmmword ptr [rdx + 80]
+    addps        xmm1, xmm2
+    movups       xmm2, xmmword ptr [rdx + 64]
+    addps        xmm2, xmm0
+    movups       xmm0, xmmword ptr [rdx + 96]
+    addps        xmm0, xmm2
+    movups       xmm2, xmmword ptr [rdx + 112]
+    addps        xmm2, xmm1
+    movups       xmm1, xmmword ptr [rdx + 144]
+    addps        xmm1, xmm2
+    movups       xmm2, xmmword ptr [rdx + 128]
+    addps        xmm2, xmm0
+    movups       xmm0, xmmword ptr [rdx + 160]
+    addps        xmm0, xmm2
+    movups       xmm2, xmmword ptr [rdx + 176]
+    addps        xmm2, xmm1
+    movups       xmm3, xmmword ptr [rdx + 208]
+    addps        xmm3, xmm2
+    movups       xmm2, xmmword ptr [rdx + 192]
+    addps        xmm2, xmm0
+    movups       xmm1, xmmword ptr [rdx + 224]
+    addps        xmm1, xmm2
+    movups       xmm0, xmmword ptr [rdx + 240]
+    addps        xmm0, xmm3
+    add          rdx, 256
+    cmp          rdx, rcx
+    jne          .L5
+.L6:
+    movaps       xmm2, xmm1
+    shufps       xmm2, xmm1, 85
+    addss        xmm2, xmm1
+    movaps       xmm3, xmm1
+    unpckhpd     xmm3, xmm1
+    addss        xmm3, xmm2
+    shufps       xmm1, xmm1, 255
+    addss        xmm1, xmm3
+    addss        xmm1, xmm0
+    movaps       xmm2, xmm0
+    shufps       xmm2, xmm0, 85
+    addss        xmm2, xmm1
+    movaps       xmm1, xmm0
+    unpckhpd     xmm1, xmm0
+    addss        xmm1, xmm2
+    shufps       xmm0, xmm0, 255
+    addss        xmm0, xmm1
+    and          rax, 28
+    je           .L9
+.L7:
+    movabs       rcx, 2305843009213693944
+    and          rsi, rcx
+    lea          rcx, [rdi + 4*rsi]
+    shr          eax, 2
+    xor          edx, edx
+.L8:
+    addss        xmm0, dword ptr [rcx + 4*rdx]
+    inc          rdx
+    cmp          rax, rdx
+    jne          .L8
+.L9:
+    ret

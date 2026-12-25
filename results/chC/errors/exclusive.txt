@@ -1,0 +1,8 @@
+error[E0499]: cannot borrow `a` as mutable more than once at a time
+  --> code/chC/compile_fail/exclusive.rs:13:25
+   |
+13 |     let b = sum(&mut a, &mut a); // a + a
+   |             --- ------  ^^^^^^ second mutable borrow occurs here
+   |             |   |
+   |             |   first mutable borrow occurs here
+   |             first borrow later used by call

@@ -1,0 +1,28 @@
+" " "a" " " "r" "e" "d" " " "d" "o" "g"
+" a" " " "r" "e" "d" " " "d" "o" "g"
+" a" " " "r" "e" "d" " d" "o" "g"
+" a" " " "re" "d" " d" "o" "g"
+" a" " re" "d" " d" "o" "g"
+" a" " re" "d" " do" "g"
+" a" " red" " do" "g"
+" a" " red" " dog"
+[1, 263, 2654, 11203]
+
+" " "T" "h" "e" " " "d" "o" "g" "s" " " "b" "a" "r" "k" "e" "d"
+" " "T" "h" "e" " d" "o" "g" "s" " " "b" "a" "r" "k" "e" "d"
+" " "T" "h" "e" " d" "o" "g" "s" " " "b" "ar" "k" "e" "d"
+" " "T" "h" "e" " d" "o" "g" "s" " " "b" "ar" "k" "ed"
+" " "T" "h" "e" " d" "o" "g" "s" " b" "ar" "k" "ed"
+" T" "h" "e" " d" "o" "g" "s" " b" "ar" "k" "ed"
+" T" "he" " d" "o" "g" "s" " b" "ar" "k" "ed"
+" T" "he" " do" "g" "s" " b" "ar" "k" "ed"
+" The" " do" "g" "s" " b" "ar" "k" "ed"
+" The" " do" "g" "s" " b" "ark" "ed"
+" The" " do" "gs" " b" "ark" "ed"
+" The" " dogs" " b" "ark" "ed"
+[1, 450, 26361, 289, 935, 287]
+
+" " "Z" "o" "ë"
+" Z" "o" "ë"
+" Zo" "ë"
+[1, 17421, 30083]

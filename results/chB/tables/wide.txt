@@ -1,0 +1,10 @@
+dot product of 3072 floats
+AMD EPYC 9V74, AMD EPYC 9V45
+Intel Xeon 6975P-C
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+multiplications per cycle  EPYC 9V74  EPYC 9V45  Xeon 6975P-C
+AVX2                             4.6        5.2           6.1
+AVX2, aligned                    7.0        7.9           9.1
+AVX-512                          4.5        7.7           6.8
+AVX-512, aligned                 7.2       15.4          11.9

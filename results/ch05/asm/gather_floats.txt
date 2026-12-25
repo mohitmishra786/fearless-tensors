@@ -1,0 +1,23 @@
+gather_floats:
+    test         rcx, rcx
+    je           .L2
+    shl          rcx, 2
+    xorps        xmm0, xmm0
+    xor          r8d, r8d
+.L1:
+    mov          eax, dword ptr [rdx + r8]
+    cmp          rsi, rax
+    jbe          .L3
+    addss        xmm0, dword ptr [rdi + 4*rax]
+    add          r8, 4
+    cmp          rcx, r8
+    jne          .L1
+    ret
+.L2:
+    xorps        xmm0, xmm0
+    ret
+.L3:
+    push         rax
+    lea          rdx, [rip + .Ldata30]
+    mov          rdi, rax
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

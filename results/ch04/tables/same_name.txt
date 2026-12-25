@@ -1,0 +1,6 @@
+AMD EPYC 9V74
+rustc 1.100.1, target-cpu generic, profile release
+
+runner  cycles per ns
+first            3.82
+second           2.97

@@ -1,0 +1,8 @@
+1003 terms, bound 9.8e-5
+  plain  error 1.4e-7  accepted
+  lanes  error 4.6e-7  accepted
+  groups error 3.3e-6  accepted
+7 terms, bound 7.2e-7
+  plain  error 7.1e-9  accepted
+  lanes  error 7.1e-9  accepted
+  groups error 8.8e-2  refused

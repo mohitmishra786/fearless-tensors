@@ -1,0 +1,14 @@
+.L2:
+    movss        xmm2, dword ptr [rcx + r10 + 108]
+    movss        xmm3, dword ptr [rcx + r10 + 76]
+    unpcklps     xmm3, xmm2
+    movss        xmm2, dword ptr [rcx + r10 + 44]
+    movss        xmm7, dword ptr [rcx + r10]
+    movss        xmm6, dword ptr [rcx + r10 + 4]
+    movss        xmm8, dword ptr [rcx + r10 + 8]
+    movss        xmm9, dword ptr [rcx + r10 + 12]
+    unpcklps     xmm9, xmm2
+    movlhps      xmm9, xmm3
+    movss        xmm2, dword ptr [rcx + r10 + 104]
+    movss        xmm3, dword ptr [rcx + r10 + 72]
+    unpcklps     xmm3, xmm2

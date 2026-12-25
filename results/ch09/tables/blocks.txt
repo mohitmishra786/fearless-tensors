@@ -1,0 +1,11 @@
+percent of the peak, n = 1040, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+size  depth, EPYC  Neoverse  rows, EPYC  Neoverse
+16           44 %      38 %        80 %      79 %
+32           56 %      53 %        82 %      78 %
+64           70 %      65 %        82 %      78 %
+128          78 %      72 %        81 %      79 %
+256          82 %      79 %        83 %      79 %
+512          85 %      82 %        82 %      79 %
+1024         87 %      82 %        81 %      78 %

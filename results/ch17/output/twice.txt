@@ -1,0 +1,29 @@
+ERROR: AddressSanitizer: heap-use-after-free
+READ of size 8 thread T0
+    #0 <tensor::llama::Weights>::model
+        crates/tensor/src/model.rs:64:26
+    #1 fearless::fl_write::{closure#0}
+        crates/capi/src/lib.rs:235:29
+    #7 fearless::guard::<alloc::ffi::c_str::CString,
+    fearless::fl_write::{closure#0}>
+        crates/capi/src/lib.rs:36:11
+    #8 fl_write
+        crates/capi/src/lib.rs:226:16
+    #9 main
+        code/ch17/twice.c:30:18
+
+freed by thread T0 here:
+    #5 fl_model_free
+        crates/capi/src/lib.rs:208:9
+
+previously allocated by thread T0 here:
+    #5 fearless::guard::<alloc::boxed::Box<fearless::FlModel>,
+    fearless::fl_model_new::{closure#0}>
+        crates/capi/src/lib.rs:36:11
+    #6 fl_model_new
+        crates/capi/src/lib.rs:180:17
+    #7 main
+        code/ch17/twice.c:22:23
+
+SUMMARY: AddressSanitizer: heap-use-after-free
+    crates/tensor/src/model.rs:64:26 in <tensor::llama::Weights>::model

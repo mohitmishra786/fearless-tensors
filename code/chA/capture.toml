@@ -1,0 +1,12 @@
+# What tools/capture.py stores under results/chA.
+[[asm]]
+name = "dot"
+package = "tensor"
+arch = "wasm32"
+features = "+simd128"
+function = "dot_plain"
+from = '^    loop'
+until = 'local.set    9'
+
+[[script]]
+name = "story"

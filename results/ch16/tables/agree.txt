@@ -1,0 +1,10 @@
+8 bits against f32, 100 tokens after each prompt
+AMD EPYC 7763, Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release
+
+prompt  same start, EPYC  same choice  same start, Neoverse  same choice
+1                     71           99                    71           99
+2                     15           98                    15           98
+3                     30           98                    30           97
+4                     65           99                    65           99
+5                     40           96                    16           94

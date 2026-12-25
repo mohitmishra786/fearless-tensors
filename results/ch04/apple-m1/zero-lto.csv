@@ -1,0 +1,21 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# rustc: 1.100.1
+# target-cpu: generic
+# profile: lto
+# commit: bb116a2efddbe01e287eea91cc74d1eb07bf5c8b
+# date: 2026-12-25
+case,n,median_ns,low_ns,high_ns
+1000 calls,1000,42.000,41.000,42.000
+result ignored,1000,0.345,0.337,0.394
+result used,1000,880.859,876.953,895.184
+constant input,4,0.355,0.336,0.490
+hidden input,4,1.488,1.392,1.582
+every element hidden,1000,1044.434,1001.793,1321.617
+count up,1000,1.063,1.044,1.176
+count up,1000000,1.021,1.010,1.917

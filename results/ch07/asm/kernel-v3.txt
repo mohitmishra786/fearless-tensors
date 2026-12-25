@@ -1,0 +1,83 @@
+kernel:
+    vxorps       xmm0, xmm0, xmm0
+    vmovups      ymmword ptr [rdi + 96], ymm0
+    vmovups      ymmword ptr [rdi + 64], ymm0
+    vmovups      ymmword ptr [rdi + 32], ymm0
+    vmovups      ymmword ptr [rdi], ymm0
+    shr          r8, 3
+    shr          rdx, 2
+    cmp          rdx, r8
+    cmovae       rdx, r8
+    test         rdx, rdx
+    je           .L5
+    vmovups      ymm0, ymmword ptr [rdi]
+    vmovups      ymm1, ymmword ptr [rdi + 32]
+    vmovups      ymm2, ymmword ptr [rdi + 64]
+    vmovups      ymm3, ymmword ptr [rdi + 96]
+    cmp          rdx, 1
+    jne          .L1
+    xor          eax, eax
+    jmp          .L3
+.L1:
+    movabs       r8, 288230376151711742
+    and          r8, rdx
+    mov          r9d, 16
+    xor          eax, eax
+.L2:
+    vbroadcastss ymm4, dword ptr [rsi + r9 - 16]
+    vmovups      ymm5, ymmword ptr [rcx + 2*r9 - 32]
+    vmovups      ymm6, ymmword ptr [rcx + 2*r9]
+    vmulps       ymm4, ymm4, ymm5
+    vaddps       ymm0, ymm0, ymm4
+    vbroadcastss ymm4, dword ptr [rsi + r9 - 12]
+    vmulps       ymm4, ymm4, ymm5
+    vaddps       ymm1, ymm1, ymm4
+    vbroadcastss ymm4, dword ptr [rsi + r9 - 8]
+    vmulps       ymm4, ymm4, ymm5
+    vaddps       ymm2, ymm2, ymm4
+    vbroadcastss ymm4, dword ptr [rsi + r9 - 4]
+    vmulps       ymm4, ymm4, ymm5
+    vaddps       ymm3, ymm3, ymm4
+    vbroadcastss ymm4, dword ptr [rsi + r9]
+    vmulps       ymm4, ymm4, ymm6
+    vaddps       ymm0, ymm0, ymm4
+    vbroadcastss ymm4, dword ptr [rsi + r9 + 4]
+    vmulps       ymm4, ymm4, ymm6
+    vaddps       ymm1, ymm1, ymm4
+    vbroadcastss ymm4, dword ptr [rsi + r9 + 8]
+    vmulps       ymm4, ymm4, ymm6
+    vaddps       ymm2, ymm2, ymm4
+    vbroadcastss ymm4, dword ptr [rsi + r9 + 12]
+    vmulps       ymm4, ymm4, ymm6
+    vaddps       ymm3, ymm3, ymm4
+    add          rax, 2
+    add          r9, 32
+    cmp          r8, rax
+    jne          .L2
+    test         dl, 1
+    je           .L4
+.L3:
+    mov          rdx, rax
+    shl          rdx, 4
+    shl          rax, 5
+    vmovups      ymm4, ymmword ptr [rcx + rax]
+    vbroadcastss ymm5, dword ptr [rsi + rdx]
+    vmulps       ymm5, ymm5, ymm4
+    vaddps       ymm0, ymm0, ymm5
+    vbroadcastss ymm5, dword ptr [rsi + rdx + 4]
+    vmulps       ymm5, ymm5, ymm4
+    vaddps       ymm1, ymm1, ymm5
+    vbroadcastss ymm5, dword ptr [rsi + rdx + 8]
+    vmulps       ymm5, ymm5, ymm4
+    vaddps       ymm2, ymm2, ymm5
+    vbroadcastss ymm5, dword ptr [rsi + rdx + 12]
+    vmulps       ymm4, ymm5, ymm4
+    vaddps       ymm3, ymm3, ymm4
+.L4:
+    vmovups      ymmword ptr [rdi], ymm0
+    vmovups      ymmword ptr [rdi + 32], ymm1
+    vmovups      ymmword ptr [rdi + 64], ymm2
+    vmovups      ymmword ptr [rdi + 96], ymm3
+.L5:
+    vzeroupper
+    ret

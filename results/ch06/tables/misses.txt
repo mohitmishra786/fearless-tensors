@@ -1,0 +1,7 @@
+misses per step  our cache  Cachegrind  Neoverse N2, counted
+ijp, n = 256         1.005       1.005                 1.003
+ipj, n = 256         0.063       0.063                 0.001
+jpi, n = 256         2.004       2.004                 1.775
+ijp, n = 272         0.063       0.063                 0.014
+ipj, n = 272         0.063       0.063                 0.003
+jpi, n = 272         1.018       1.014                 0.038

@@ -1,0 +1,66 @@
+sum_floats:
+    push         rax
+    cmp          qword ptr [rdi + 16], rdx
+    ja           .L7
+    mov          rcx, qword ptr [rdi + 8]
+    test         rcx, rcx
+    je           .L2
+    mov          rdx, qword ptr [rdi]
+    lea          rdi, [4*rcx]
+    add          rdi, -4
+    mov          r8d, edi
+    shr          r8d, 2
+    inc          r8d
+    and          r8d, 7
+    je           .L3
+    shl          r8d, 2
+    xorps        xmm0, xmm0
+    mov          rax, rdx
+.L1:
+    mov          r9d, dword ptr [rax]
+    add          rax, 4
+    addss        xmm0, dword ptr [rsi + 4*r9]
+    add          r8, -4
+    jne          .L1
+    cmp          rdi, 28
+    jae          .L4
+    jmp          .L6
+.L2:
+    xorps        xmm0, xmm0
+    pop          rax
+    ret
+.L3:
+    xorps        xmm0, xmm0
+    mov          rax, rdx
+    cmp          rdi, 28
+    jb           .L6
+.L4:
+    lea          rcx, [rdx + 4*rcx]
+.L5:
+    mov          edx, dword ptr [rax]
+    mov          edi, dword ptr [rax + 4]
+    addss        xmm0, dword ptr [rsi + 4*rdx]
+    addss        xmm0, dword ptr [rsi + 4*rdi]
+    mov          edx, dword ptr [rax + 8]
+    addss        xmm0, dword ptr [rsi + 4*rdx]
+    mov          edx, dword ptr [rax + 12]
+    addss        xmm0, dword ptr [rsi + 4*rdx]
+    mov          edx, dword ptr [rax + 16]
+    addss        xmm0, dword ptr [rsi + 4*rdx]
+    mov          edx, dword ptr [rax + 20]
+    addss        xmm0, dword ptr [rsi + 4*rdx]
+    mov          edx, dword ptr [rax + 24]
+    addss        xmm0, dword ptr [rsi + 4*rdx]
+    mov          edx, dword ptr [rax + 28]
+    addss        xmm0, dword ptr [rsi + 4*rdx]
+    add          rax, 32
+    cmp          rax, rcx
+    jne          .L5
+.L6:
+    pop          rax
+    ret
+.L7:
+    lea          rdi, [rip + .Ldata49]
+    lea          rdx, [rip + .Ldata50]
+    mov          esi, 39
+    call         qword ptr [rip + core::panicking::panic]

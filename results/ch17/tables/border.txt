@@ -1,0 +1,9 @@
+microseconds for a product of two n x n matrices
+AMD EPYC 7763, Python 3.12.3
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+n    from Rust  through C  from Python  loops in Python
+4         0.34       0.37         4.33             14.1
+16        0.75       0.77         4.88              526
+64        10.7       10.7         20.3           36,094
+256        412        414          806                -

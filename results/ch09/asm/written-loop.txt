@@ -1,0 +1,25 @@
+.L1:
+    vbroadcastss ymm12, dword ptr [rsi + rdi]
+    vmovups      ymm13, ymmword ptr [rcx - 32]
+    vmovups      ymm14, ymmword ptr [rcx]
+    vfmadd231ps  ymm0, ymm12, ymm13
+    vfmadd231ps  ymm1, ymm14, ymm12
+    vbroadcastss ymm12, dword ptr [rsi + rdi + 4]
+    vfmadd231ps  ymm2, ymm12, ymm13
+    vfmadd231ps  ymm3, ymm14, ymm12
+    vbroadcastss ymm12, dword ptr [rsi + rdi + 8]
+    vfmadd231ps  ymm4, ymm12, ymm13
+    vfmadd231ps  ymm5, ymm14, ymm12
+    vbroadcastss ymm12, dword ptr [rsi + rdi + 12]
+    vfmadd231ps  ymm6, ymm12, ymm13
+    vfmadd231ps  ymm7, ymm14, ymm12
+    vbroadcastss ymm12, dword ptr [rsi + rdi + 16]
+    vfmadd231ps  ymm8, ymm12, ymm13
+    vfmadd231ps  ymm9, ymm14, ymm12
+    vbroadcastss ymm12, dword ptr [rsi + rdi + 20]
+    vfmadd231ps  ymm10, ymm12, ymm13
+    vfmadd231ps  ymm11, ymm12, ymm14
+    add          rcx, 64
+    add          rdi, 24
+    cmp          rdx, rdi
+    jne          .L1

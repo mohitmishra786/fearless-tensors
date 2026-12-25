@@ -1,0 +1,6 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+cycles per element  AMD EPYC 7763  Neoverse-N2
+zip                          0.33         0.34
+chunks_exact                 1.29         0.38
+as_chunks                    1.28         0.34

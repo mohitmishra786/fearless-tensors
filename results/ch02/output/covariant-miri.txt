@@ -1,0 +1,2 @@
+error: Undefined Behavior: constructing invalid value of type &str:
+    encountered a dangling reference (use-after-free)

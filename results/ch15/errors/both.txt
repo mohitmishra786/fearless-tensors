@@ -1,0 +1,11 @@
+error[E0502]: cannot borrow `keys` as mutable because it is also
+    borrowed as immutable
+ --> code/ch15/compile_fail/both.rs:8:19
+  |
+7 |     let past = keys.view().slice(0, 0..7)?;
+  |                ---- immutable borrow occurs here
+8 |     let mut now = keys.view_mut().slice(0, 7..8)?;
+  |                   ^^^^^^^^^^^^^^^ mutable borrow occurs here
+9 |     now.row_mut(&[0])?.copy_from_slice(past.row(&[6])?);
+  |                                        ---- immutable borrow later
+  |                                     used here

@@ -1,0 +1,13 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+ns per element      AMD EPYC 7763  Neoverse-N2
+axpy, index                  0.38         0.33
+axpy, resliced               0.37         0.33
+axpy, zip                    0.37         0.33
+axpy, chunks_exact           0.59         0.33
+axpy, as_chunks              0.59         0.33
+axpy, unchecked              0.37         0.34
+sum, index                   0.94         0.63
+sum, unchecked               0.94         0.63
+gather, index                4.97         3.41
+gather, unchecked            3.99         3.25

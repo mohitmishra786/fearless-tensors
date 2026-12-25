@@ -1,0 +1,6 @@
+error[E0594]: cannot assign to `part.gradient`, which is behind a `&`
+    reference
+  --> code/chC/compile_fail/shared.rs:12:9
+   |
+12 |         part.gradient += sum.gradient;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign

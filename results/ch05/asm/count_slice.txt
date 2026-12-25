@@ -1,0 +1,20 @@
+count_slice:
+    test         rsi, rsi
+    je           .L2
+    xor          r8d, r8d
+.L1:
+    movzx        eax, byte ptr [rdi + r8]
+    cmp          rcx, rax
+    jbe          .L3
+    inc          dword ptr [rdx + 4*rax]
+    inc          r8
+    cmp          rsi, r8
+    jne          .L1
+.L2:
+    ret
+.L3:
+    push         rax
+    lea          rdx, [rip + .Ldata19]
+    mov          rdi, rax
+    mov          rsi, rcx
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

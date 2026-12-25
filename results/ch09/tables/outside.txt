@@ -1,0 +1,6 @@
+AMD EPYC 7763
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+tile::<6, 16>           cycles per step
+called inside the door            0.065
+called outside of it              8.574

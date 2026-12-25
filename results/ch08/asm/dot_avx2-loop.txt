@@ -1,0 +1,20 @@
+.L1:
+    vmovups      ymm8, ymmword ptr [rdi + r9]
+    vmovups      ymm9, ymmword ptr [rdi + r9 + 32]
+    vmovups      ymm10, ymmword ptr [rdi + r9 + 64]
+    vmovups      ymm11, ymmword ptr [rdi + r9 + 96]
+    vfmadd231ps  ymm6, ymm8, ymmword ptr [rdx + r9]
+    vfmadd231ps  ymm7, ymm9, ymmword ptr [rdx + r9 + 32]
+    vfmadd231ps  ymm5, ymm10, ymmword ptr [rdx + r9 + 64]
+    vfmadd231ps  ymm4, ymm11, ymmword ptr [rdx + r9 + 96]
+    vmovups      ymm8, ymmword ptr [rdi + r9 + 128]
+    vfmadd231ps  ymm3, ymm8, ymmword ptr [rdx + r9 + 128]
+    vmovups      ymm8, ymmword ptr [rdi + r9 + 160]
+    vfmadd231ps  ymm2, ymm8, ymmword ptr [rdx + r9 + 160]
+    vmovups      ymm8, ymmword ptr [rdi + r9 + 192]
+    vfmadd231ps  ymm1, ymm8, ymmword ptr [rdx + r9 + 192]
+    vmovups      ymm8, ymmword ptr [rdi + r9 + 224]
+    vfmadd231ps  ymm0, ymm8, ymmword ptr [rdx + r9 + 224]
+    add          r9, 256
+    cmp          r8, r9
+    jne          .L1

@@ -1,0 +1,11 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+product, n = 64    version    time  cycles per step  of the peak
+AMD EPYC 7763        views  226 us             2.80        2.2 %
+AMD EPYC 7763         a[i]  192 us             2.38        2.6 %
+AMD EPYC 7763    unchecked  151 us             1.88        3.3 %
+AMD EPYC 7763         rows  150 us             1.86        3.4 %
+Neoverse-N2          views  238 us             3.09        4.1 %
+Neoverse-N2           a[i]  188 us             2.43        5.1 %
+Neoverse-N2      unchecked  140 us             1.82        6.9 %
+Neoverse-N2           rows  140 us             1.81        6.9 %

@@ -1,0 +1,17 @@
+.L8:
+    movss        xmm1, dword ptr [rcx]
+    mulss        xmm1, dword ptr [r15 + 4*rax - 12]
+    addss        xmm0, xmm1
+    movss        xmm1, dword ptr [rcx + 4*rdi]
+    mulss        xmm1, dword ptr [r15 + 4*rax - 8]
+    addss        xmm1, xmm0
+    movss        xmm2, dword ptr [rcx + 8*rdi]
+    mulss        xmm2, dword ptr [r15 + 4*rax - 4]
+    addss        xmm2, xmm1
+    movss        xmm0, dword ptr [rcx + r13]
+    mulss        xmm0, dword ptr [r15 + 4*rax]
+    add          rax, 4
+    addss        xmm0, xmm2
+    add          rcx, rbp
+    cmp          rdx, rax
+    jne          .L8

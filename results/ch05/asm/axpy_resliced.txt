@@ -1,0 +1,56 @@
+axpy_resliced:
+    push         rax
+    cmp          rdi, rdx
+    ja           .L3
+    cmp          rdi, r8
+    ja           .L4
+    test         rdi, rdi
+    je           .L7
+    cmp          rdi, 8
+    jae          .L1
+    xor          eax, eax
+    jmp          .L5
+.L1:
+    mov          rax, rdi
+    and          rax, -8
+    movaps       xmm1, xmm0
+    shufps       xmm1, xmm0, 0
+    xor          edx, edx
+.L2:
+    movups       xmm2, xmmword ptr [rsi + 4*rdx]
+    movups       xmm3, xmmword ptr [rsi + 4*rdx + 16]
+    mulps        xmm2, xmm1
+    mulps        xmm3, xmm1
+    movups       xmm4, xmmword ptr [rcx + 4*rdx]
+    addps        xmm4, xmm2
+    movups       xmm2, xmmword ptr [rcx + 4*rdx + 16]
+    addps        xmm2, xmm3
+    movups       xmmword ptr [rcx + 4*rdx], xmm4
+    movups       xmmword ptr [rcx + 4*rdx + 16], xmm2
+    add          rdx, 8
+    cmp          rax, rdx
+    jne          .L2
+    jmp          .L6
+.L3:
+    lea          rcx, [rip + .Ldata29]
+    mov          rsi, rdi
+    xor          edi, edi
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L4:
+    lea          rcx, [rip + .Ldata28]
+    mov          rsi, rdi
+    xor          edi, edi
+    mov          rdx, r8
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L5:
+    movss        xmm1, dword ptr [rsi + 4*rax]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rcx + 4*rax]
+    movss        dword ptr [rcx + 4*rax], xmm1
+    inc          rax
+.L6:
+    cmp          rdi, rax
+    jne          .L5
+.L7:
+    pop          rax
+    ret

@@ -1,0 +1,6 @@
+error[E0554]: `#![feature]` may not be used on the stable release
+    channel
+ --> code/chB/compile_fail/channel.rs:2:1
+  |
+2 | #![feature(portable_simd)]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^

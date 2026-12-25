@@ -1,0 +1,3 @@
+# The printed page has room for 72 columns.
+max_width = 72
+use_small_heuristics = "Max"

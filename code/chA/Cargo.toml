@@ -1,0 +1,18 @@
+[package]
+name = "chA"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "page"
+crate-type = ["cdylib"]
+test = false # tell.mjs is the test, since this needs WebAssembly
+
+[dependencies]
+tensor = { path = "../../crates/tensor" }
+
+[lints]
+workspace = true

@@ -1,0 +1,4 @@
+in f64          181.760809
+one sum         181.760849
+eight sums      181.760727
+with the losses 181.760803

@@ -1,0 +1,13 @@
+microseconds for a matrix times one row, on 1 thread and on 4
+AMD EPYC 7763, Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release
+
+matrix               EPYC, 1  EPYC, 4  Neoverse, 1  Neoverse, 4
+f32, 288 x 288           7.1      5.5          8.9          6.8
+f32, 768 x 288          20.2      9.7         27.7         10.6
+f32, 288 x 768          15.3      8.5         24.9         10.1
+f32, 32000 x 288      1436.3    453.4       1085.0        324.4
+8 bits, 288 x 288        5.6      6.0          3.1          7.5
+8 bits, 768 x 288       14.7     10.2          7.9          6.9
+8 bits, 288 x 768        8.7      7.6          6.6          6.9
+8 bits, 32000 x 288    631.2    297.0        335.9         92.1

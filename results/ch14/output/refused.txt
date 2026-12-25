@@ -1,0 +1,10 @@
+the header needs 21990261915676 bytes, the file has 28
+a size does not fit
+the header says n_heads = 7
+the header says n_layers = -6
+
+tensor "b": its bytes overlap with another tensor
+tensor "b": nobody owns the bytes before it
+tensor "a": its shape needs another number of bytes
+tensor "b": its bytes are not in the file
+byte 39: expected a number

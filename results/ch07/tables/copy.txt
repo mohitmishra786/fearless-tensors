@@ -1,0 +1,11 @@
+tiles and packed, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, profile release, one thread, cycles per step
+
+n     EPYC  packed  EPYC, AVX2  packed  Neoverse  packed
+16    0.28    0.74        0.20    0.74      0.34    0.75
+64    0.22    0.30        0.14    0.22      0.30    0.37
+256   0.26    0.23        0.17    0.14      0.33    0.32
+1024  0.31    0.22        0.29    0.13      0.36    0.32
+1040  0.23    0.23        0.14    0.14      0.34    0.32
+2048  0.31    0.22        0.29    0.13      0.36    0.31
+3088  0.23    0.22        0.14    0.13      0.35    0.32

@@ -1,0 +1,8 @@
+dot product of 3072 floats, aligned to 64 bytes
+rustc nightly-2026-12-20, profile release, one thread
+
+multiplications per cycle  EPYC 9V74  EPYC 9V45  Xeon 6975P-C
+arrays, AVX2                     7.1        7.8           9.3
+std::simd, AVX2                  7.1        7.6           9.7
+arrays, AVX-512                  7.1       14.8          11.8
+std::simd, AVX-512               6.8       14.9          11.8

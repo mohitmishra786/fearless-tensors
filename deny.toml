@@ -1,0 +1,21 @@
+# What cargo-deny accepts in the dependencies of this workspace.
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Unicode-3.0",
+    "Zlib",
+]
+
+[licenses.private]
+ignore = false
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow" # the crates of this workspace name each other by path
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

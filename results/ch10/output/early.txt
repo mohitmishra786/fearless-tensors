@@ -1,0 +1,17 @@
+error: Undefined Behavior: Data race detected between (1) retag read on
+    thread `unnamed-1` and (2) deallocation on thread `main` at alloc1
+   --> library/std/src/panicking.rs:583:43
+    |
+583 |             (*data).r = ManuallyDrop::new(f());
+    |                                           ^^^ (2) just happened
+    |                                   here
+    |
+help: and (1) occurred earlier here
+   --> code/ch10/src/bin/early.rs:17:31
+    |
+ 17 |       let other = thread::spawn(move || {
+    |  _______________________________^
+ 18 | |         thread::sleep(Duration::from_secs(1)); // it starts late
+ 19 | |         f(1)
+ 20 | |     });
+    | |_____^

@@ -1,0 +1,7 @@
+cycles per element, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+a + b, 128 x 128            EPYC  Neoverse
+an index for each element  13.10     11.13
+zip_with, b is a row        0.92      0.85
+zip_with, b is a column     1.38      1.22

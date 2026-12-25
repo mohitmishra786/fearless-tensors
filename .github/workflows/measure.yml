@@ -1,0 +1,51 @@
+# Runs the benchmarks of chosen chapters, several samples per machine. A
+# person reads the results and commits them. Start it by hand:
+#   gh workflow run measure --ref ch06 -f chapters='["06"]'
+name: measure
+on:
+  workflow_dispatch:
+    inputs:
+      chapters:
+        description: A JSON list of chapters, such as ["05", "06"]
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: measure-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: ${{ fromJSON(inputs.chapters) }}
+        # The x86-64 pool mixes processors, so take more samples there.
+        machine:
+          - { os: ubuntu-24.04, sample: 1 }
+          - { os: ubuntu-24.04, sample: 2 }
+          - { os: ubuntu-24.04, sample: 3 }
+          - { os: ubuntu-24.04, sample: 4 }
+          - { os: ubuntu-24.04, sample: 5 }
+          - { os: ubuntu-24.04, sample: 6 }
+          - { os: ubuntu-24.04-arm, sample: 1 }
+          - { os: ubuntu-24.04-arm, sample: 2 }
+          - { os: macos-15, sample: 1 }
+    runs-on: ${{ matrix.machine.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq valgrind "linux-tools-$(uname -r)" \
+            libopenblas-dev
+          sudo sysctl kernel.perf_event_paranoid=-1
+      - uses: ./.github/actions/model
+      - run: rm -rf results
+      - run: sh tools/measure.sh "${{ matrix.chapter }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ch${{ matrix.chapter }}-${{ matrix.machine.os }}-${{ matrix.machine.sample }}
+          path: results/
+          retention-days: 14

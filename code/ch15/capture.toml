@@ -1,0 +1,25 @@
+# What tools/capture.py stores under results/ch15.
+[[run]]
+name = "order"
+bin = "word_order"
+
+[[run]]
+bin = "heads"
+
+[[run]]
+bin = "rotate"
+
+[[run]]
+bin = "mask"
+
+[[run]]
+bin = "wrong_axis"
+
+[[run]]
+name = "shapes"
+bin = "head_shapes"
+
+[[compile_fail]]
+name = "both"
+code = "E0502"
+until = "^error: aborting"

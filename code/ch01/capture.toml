@@ -1,0 +1,38 @@
+# What tools/capture.py stores under results/ch01.
+[[run]]
+bin = "glyph"
+
+[[run]]
+bin = "rows"
+
+[[run]]
+bin = "first_try"
+
+[[run]]
+bin = "align"
+
+[[run]]
+bin = "overflow"
+
+[[run]]
+name = "overflow-debug"
+bin = "overflow"
+profile = "dev"
+status = 101
+stderr = true
+
+[[run]]
+bin = "reshape"
+
+[[compile_fail]]
+name = "outlives"
+code = "E0515"
+
+[[compile_fail]]
+name = "write_while_read"
+code = "E0502"
+
+[[run]]
+bin = "wrong_column"
+status = 101
+stderr = true

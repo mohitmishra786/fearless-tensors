@@ -1,0 +1,9 @@
+neon.rs
+
+load: block
+  needs   the array has the four elements that are read.
+  who     the type: a reference to an array of four
+  gain    12.04 cycles for a round of the kernel, and 13.05 in safe Rust
+          (chapter 11)
+store: block
+  needs   the array has room for the four elements.

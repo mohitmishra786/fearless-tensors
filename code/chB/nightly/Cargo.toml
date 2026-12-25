@@ -1,0 +1,23 @@
+# Not a member of the workspace: it needs the nightly compiler.
+[package]
+name = "nightly"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+bench = { path = "../../../crates/bench" }
+chB = { path = ".." }
+tensor = { path = "../../../crates/tensor", features = ["testing"] }
+
+[profile.release]
+codegen-units = 1
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[workspace]

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>A story</title>
+<style>
+  body { max-width: 34em; margin: 3em auto; font: 18px/1.5 serif; }
+  input { font: inherit; width: 70%; }
+  button { font: inherit; }
+</style>
+<h1>A story</h1>
+<form>
+  <input value="Once upon a time" aria-label="The first words">
+  <button disabled>Write</button>
+</form>
+<p id="story">Loading 61 MB ...</p>
+<p id="speed"></p>
+<script type="module">
+// ANCHOR: page
+import { file, open, tell } from "./story.mjs";
+
+const [form, text, speed] =
+  ["form", "#story", "#speed"].map((x) => document.querySelector(x));
+const get = async (name) => {
+  const answer = await fetch(name);
+  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
+  return new Uint8Array(await answer.arrayBuffer());
+};
+const frame = () => new Promise(requestAnimationFrame);
+
+async function write(lib, prompt) {
+  text.textContent = "";
+  let [count, time] = [0, 0];
+  let before = performance.now();
+  for (const piece of tell(lib, prompt)) {
+    time += performance.now() - before;
+    text.textContent += piece;
+    speed.textContent =
+      `${count} tokens, ${Math.round((1000 * count++) / time)} a second`;
+    await frame(); // let the browser draw
+    before = performance.now();
+  }
+}
+
+try {
+  const names = [file(), "stories15M.bin", "tokenizer.bin"];
+  const lib = await open(...(await Promise.all(names.map(get))));
+  const button = form.querySelector("button");
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    button.disabled = true; // one story at a time
+    await write(lib, form.querySelector("input").value);
+    button.disabled = false;
+  };
+  form.requestSubmit();
+} catch (error) {
+  text.textContent = error.message;
+}
+// ANCHOR_END: page
+</script>
+</html>

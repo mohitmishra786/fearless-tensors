@@ -1,0 +1,85 @@
+row_slices:
+    push         rax
+    imul         rdx, rdi
+    mov          rax, r8
+    sub          rax, rdx
+    jb           .L7
+    cmp          rdi, rax
+    ja           .L6
+    mov          r8, qword ptr [rsp + 16]
+    imul         rsi, rdi
+    mov          rax, r8
+    sub          rax, rsi
+    jb           .L8
+    cmp          rdi, rax
+    ja           .L9
+    test         rdi, rdi
+    je           .L5
+    cmp          rdi, 8
+    jae          .L1
+    xor          eax, eax
+    jmp          .L3
+.L1:
+    mov          rax, rdi
+    and          rax, -8
+    movaps       xmm1, xmm0
+    shufps       xmm1, xmm0, 0
+    lea          r8, [rcx + 4*rdx]
+    add          r8, 16
+    lea          r10, [r9 + 4*rsi]
+    add          r10, 16
+    xor          r11d, r11d
+.L2:
+    movups       xmm2, xmmword ptr [r8 + 4*r11 - 16]
+    movups       xmm3, xmmword ptr [r8 + 4*r11]
+    mulps        xmm2, xmm1
+    mulps        xmm3, xmm1
+    movups       xmm4, xmmword ptr [r10 + 4*r11 - 16]
+    addps        xmm4, xmm2
+    movups       xmm2, xmmword ptr [r10 + 4*r11]
+    addps        xmm2, xmm3
+    movups       xmmword ptr [r10 + 4*r11 - 16], xmm4
+    movups       xmmword ptr [r10 + 4*r11], xmm2
+    add          r11, 8
+    cmp          rax, r11
+    jne          .L2
+    cmp          rdi, rax
+    je           .L5
+.L3:
+    lea          rcx, [rcx + 4*rdx]
+    lea          rdx, [r9 + 4*rsi]
+.L4:
+    movss        xmm1, dword ptr [rcx + 4*rax]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rdx + 4*rax]
+    movss        dword ptr [rdx + 4*rax], xmm1
+    inc          rax
+    cmp          rdi, rax
+    jne          .L4
+.L5:
+    pop          rax
+    ret
+.L6:
+    lea          rcx, [rip + .Ldata11]
+    mov          rsi, rdi
+    xor          edi, edi
+    mov          rdx, rax
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L7:
+    lea          rcx, [rip + .Ldata12]
+    mov          rdi, rdx
+    mov          rsi, r8
+    mov          rdx, r8
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L8:
+    lea          rcx, [rip + .Ldata10]
+    mov          rdi, rsi
+    mov          rsi, r8
+    mov          rdx, r8
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L9:
+    lea          rcx, [rip + .Ldata9]
+    mov          rsi, rdi
+    xor          edi, edi
+    mov          rdx, rax
+    call         qword ptr [rip + core::slice::index::slice_index_fail]

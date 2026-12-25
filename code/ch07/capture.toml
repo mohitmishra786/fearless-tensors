@@ -1,0 +1,52 @@
+# What tools/capture.py stores under results/ch07.
+[[run]]
+bin = "overwrites"
+
+[[miri]]
+name = "unwritten"
+bin = "unwritten"
+until = "help: this indicates"
+
+[[miri]]
+name = "unwritten-memory"
+bin = "unwritten"
+from = "^Uninitialized memory"
+until = "^note: some details"
+
+[[asm]]
+name = "kernel"
+package = "tensor"
+function = "kernel"
+
+[[asm]]
+name = "kernel-v3"
+package = "tensor"
+function = "kernel"
+cpu = "x86-64-v3"
+
+[[asm]]
+name = "kernel-arm"
+package = "tensor"
+function = "kernel"
+arch = "aarch64"
+
+[[asm]]
+name = "tile"
+function = "tile"
+
+[[asm]]
+name = "tile-v3"
+function = "tile"
+cpu = "x86-64-v3"
+
+[[asm]]
+name = "tile-arm"
+function = "tile"
+arch = "aarch64"
+
+[[asm]]
+name = "kernel-loop"
+package = "tensor"
+function = "kernel"
+from = "^\\.L1:"
+until = "^    movups +xmmword ptr"

@@ -1,0 +1,13 @@
+cycles per call, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+n    EPYC, chain  copy  loop  Neoverse, chain  copy  loop
+1             13   106    20                8    44     9
+7             18   104    20               17    44    13
+8             18    16    19               13    11    10
+15            22   106    24               25    45    15
+16            23    16    20               21    14    12
+31            48   107    27               46    46    20
+64           124    25    23               90    27    28
+65           127   110    25               93    53    32
+256          663    50    50              463    76    78

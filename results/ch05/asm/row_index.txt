@@ -1,0 +1,84 @@
+row_index:
+    push         r14
+    push         rbx
+    push         rax
+    test         rdi, rdi
+    je           .L4
+    mov          rax, qword ptr [rsp + 32]
+    imul         rdx, rdi
+    imul         rsi, rdi
+    xor          r11d, r11d
+    mov          rbx, rax
+    sub          rbx, rsi
+    cmovb        rbx, r11
+    mov          r10, r8
+    sub          r10, rdx
+    cmovb        r10, r11
+    lea          r14, [rdi - 1]
+    cmp          rbx, r10
+    cmovb        r10, rbx
+    cmp          r10, r14
+    cmovae       r10, r14
+    inc          r10
+    cmp          r10, 8
+    jbe          .L2
+    mov          r11d, r10d
+    and          r11d, 7
+    mov          ebx, 8
+    cmovne       rbx, r11
+    sub          r10, rbx
+    movaps       xmm1, xmm0
+    shufps       xmm1, xmm0, 0
+    lea          r11, [r9 + 4*rsi]
+    add          r11, 16
+    lea          rbx, [rcx + 4*rdx]
+    add          rbx, 16
+    xor          r14d, r14d
+.L1:
+    movups       xmm2, xmmword ptr [rbx + 4*r14 - 16]
+    movups       xmm3, xmmword ptr [rbx + 4*r14]
+    mulps        xmm2, xmm1
+    mulps        xmm3, xmm1
+    movups       xmm4, xmmword ptr [r11 + 4*r14 - 16]
+    addps        xmm4, xmm2
+    movups       xmm2, xmmword ptr [r11 + 4*r14]
+    addps        xmm2, xmm3
+    movups       xmmword ptr [r11 + 4*r14 - 16], xmm4
+    movups       xmmword ptr [r11 + 4*r14], xmm2
+    add          r14, 8
+    cmp          r10, r14
+    jne          .L1
+    mov          r11, r10
+.L2:
+    add          rsi, r11
+    add          rdx, r11
+    sub          rdi, r11
+.L3:
+    cmp          rdx, r8
+    jae          .L6
+    cmp          rsi, rax
+    jae          .L5
+    movss        xmm1, dword ptr [rcx + 4*rdx]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [r9 + 4*rsi]
+    movss        dword ptr [r9 + 4*rsi], xmm1
+    inc          rsi
+    inc          rdx
+    dec          rdi
+    jne          .L3
+.L4:
+    add          rsp, 8
+    pop          rbx
+    pop          r14
+    ret
+.L5:
+    lea          rdx, [rip + .Ldata47]
+    mov          rdi, rsi
+    mov          rsi, rax
+    call         qword ptr [rip + core::panicking::panic_bounds_check]
+.L6:
+    lea          rax, [rip + .Ldata46]
+    mov          rdi, rdx
+    mov          rsi, r8
+    mov          rdx, rax
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

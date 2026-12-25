@@ -1,0 +1,9 @@
+name          what it does                                chapter
+ldr           load one register                                 4
+ldp           load two registers                                5
+fadd          add 1 or 4 floats                                 5
+fmul          multiply 1 or 4 floats                            5
+fmadd         multiply and add one float                        8
+fmla          multiply and add 4 floats, one rounding           4
+ld1r          one float into every lane                         7
+faddp         add neighbours                                    8

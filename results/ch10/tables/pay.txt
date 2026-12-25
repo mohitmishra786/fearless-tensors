@@ -1,0 +1,12 @@
+microseconds for a product, 4 threads
+EPYC: AMD EPYC 7763, 2 cores, 4 threads
+Neoverse: Neoverse-N2, 4 cores, 4 threads
+rustc 1.100.1, target-cpu generic, profile release
+
+n    EPYC, 1 thread  scope   pool  Neoverse, 1 thread  scope   pool
+32              2.1  142.1    4.7                 3.2   83.2    5.7
+48              4.8  141.1    6.0                 7.9   83.0    7.3
+64             13.9  162.9   11.6                18.2   92.1   10.4
+96             42.7  184.7   32.4                49.0   96.7   19.3
+128            80.6  195.2   59.3               110.0  136.0   36.4
+256           408.4  348.0  219.7               811.9  372.9  241.6

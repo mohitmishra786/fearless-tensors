@@ -1,0 +1,158 @@
+# What tools/capture.py stores under results/ch05.
+[[asm]]
+name = "axpy_index"
+function = "axpy_index"
+
+[[asm]]
+name = "axpy_resliced"
+function = "axpy_resliced"
+
+[[asm]]
+name = "axpy_zip"
+function = "axpy_zip"
+
+[[asm]]
+name = "axpy_chunks"
+function = "axpy_chunks"
+
+[[asm]]
+name = "axpy_unchecked"
+function = "axpy_unchecked"
+
+[[asm]]
+name = "sum_index"
+function = "sum_index"
+
+[[asm]]
+name = "sum_unchecked"
+function = "sum_unchecked"
+
+[[asm]]
+name = "gather_index"
+function = "gather_index"
+
+[[asm]]
+name = "gather_proven"
+function = "gather"
+
+[[asm]]
+name = "count_slice"
+function = "count_slice"
+
+[[asm]]
+name = "count_array"
+function = "count_array"
+
+[[asm]]
+name = "smooth_index"
+function = "smooth_index"
+
+[[asm]]
+name = "smooth_windows"
+function = "smooth_windows"
+
+[[asm]]
+name = "row_index"
+function = "row_index"
+
+[[asm]]
+name = "row_slices"
+function = "row_slices"
+
+[[asm]]
+name = "axpy_owned"
+function = "axpy_owned"
+
+[[asm]]
+name = "axpy_views"
+function = "axpy_views"
+
+[[asm]]
+name = "axpy_exact"
+function = "axpy_exact"
+
+[[asm]]
+name = "product_index"
+function = "product_index"
+
+[[asm]]
+name = "product_unchecked"
+function = "product_unchecked"
+
+[[asm]]
+name = "product_rows"
+function = "product_rows"
+
+[[asm]]
+name = "gather_floats"
+function = "gather_floats"
+
+[[asm]]
+name = "sum_floats"
+function = "sum_floats"
+
+[[asm]]
+name = "gather_index-arm"
+function = "gather_index"
+arch = "aarch64"
+
+[[asm]]
+name = "gather_proven-arm"
+function = "gather"
+arch = "aarch64"
+
+[[asm]]
+name = "axpy_index-arm"
+function = "axpy_index"
+arch = "aarch64"
+
+# Parts of these functions for the text.
+[[asm]]
+name = "axpy_limits"
+function = "axpy_index"
+from = "lea +r9"
+until = "cmp +rax, 7"
+
+[[asm]]
+name = "axpy_tail"
+function = "axpy_index"
+from = "^\\.L3:"
+until = "^\\.L4:"
+
+[[asm]]
+name = "axpy_chunks-loop"
+function = "axpy_chunks"
+from = "^\\.L2:"
+lines = 14
+
+[[asm]]
+name = "gather_proven-loop"
+function = "gather"
+arch = "aarch64"
+from = "^\\.L3:"
+until = "add +w11, w13"
+
+[[asm]]
+name = "product_rows-loop"
+function = "product_rows"
+from = "^\\.L8:"
+lines = 17
+
+[[asm]]
+name = "product_unchecked-loop"
+function = "product_unchecked"
+from = "^\\.L6:"
+lines = 20
+
+[[run]]
+name = "overflow"
+bin = "trace_overflow"
+status = -11
+stderr = true
+
+[[run]]
+name = "overflow-dev"
+bin = "trace_overflow"
+profile = "dev"
+status = 101
+stderr = true

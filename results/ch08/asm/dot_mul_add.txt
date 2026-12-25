@@ -1,0 +1,83 @@
+dot_mul_add:
+    push         rbp
+    push         r15
+    push         r14
+    push         r13
+    push         r12
+    push         rbx
+    sub          rsp, 24
+    mov          r15, rcx
+    cmp          rsi, rcx
+    cmovb        r15, rsi
+    test         r15, r15
+    je           .L1
+    mov          rbx, rdx
+    mov          r14, rdi
+    mov          r13d, r15d
+    and          r13d, 3
+    cmp          r15, 4
+    jae          .L2
+    xorps        xmm2, xmm2
+    xor          r12d, r12d
+    jmp          .L4
+.L1:
+    xorps        xmm2, xmm2
+    jmp          .L6
+.L2:
+    mov          qword ptr [rsp + 16], r13
+    movabs       rax, 2305843009213693948
+    and          r15, rax
+    xorps        xmm2, xmm2
+    xor          r12d, r12d
+    mov          r13, qword ptr [rip + fmaf]
+.L3:
+    mov          rbp, r12
+    movss        xmm0, dword ptr [r14 + 4*r12]
+    movss        xmm1, dword ptr [r14 + 4*r12 + 4]
+    movss        dword ptr [rsp + 12], xmm1
+    movss        xmm1, dword ptr [rbx + 4*r12]
+    movss        xmm3, dword ptr [rbx + 4*r12 + 4]
+    movss        dword ptr [rsp + 8], xmm3
+    call         r13
+    movaps       xmm2, xmm0
+    movss        xmm0, dword ptr [rsp + 12]
+    movss        xmm1, dword ptr [rsp + 8]
+    call         r13
+    movaps       xmm2, xmm0
+    movss        xmm0, dword ptr [r14 + 4*r12 + 8]
+    movss        xmm1, dword ptr [rbx + 4*r12 + 8]
+    call         r13
+    movaps       xmm2, xmm0
+    add          r12, 4
+    movss        xmm0, dword ptr [r14 + 4*rbp + 12]
+    movss        xmm1, dword ptr [rbx + 4*rbp + 12]
+    call         r13
+    movaps       xmm2, xmm0
+    cmp          r15, r12
+    jne          .L3
+    mov          r13, qword ptr [rsp + 16]
+    test         r13, r13
+    je           .L6
+.L4:
+    lea          rbx, [rbx + 4*r12]
+    lea          r14, [r14 + 4*r12]
+    xor          r15d, r15d
+    mov          r12, qword ptr [rip + fmaf]
+.L5:
+    movss        xmm0, dword ptr [r14 + 4*r15]
+    movss        xmm1, dword ptr [rbx + 4*r15]
+    call         r12
+    movaps       xmm2, xmm0
+    inc          r15
+    cmp          r13, r15
+    jne          .L5
+.L6:
+    movaps       xmm0, xmm2
+    add          rsp, 24
+    pop          rbx
+    pop          r12
+    pop          r13
+    pop          r14
+    pop          r15
+    pop          rbp
+    ret

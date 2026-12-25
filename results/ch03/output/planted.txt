@@ -1,0 +1,11 @@
+                  debug  release  address   thread     miri
+wrong row             -        -        -        -        -
+overflow          stops        -        -        -    stops
+past the end      stops        -    found    found    stops
+past the row          -        -        -        -    found
+after free            -        -    found    found    found
+never written         -        -        -        -    found
+not aligned       stops        -        -        -    found
+two owners            -        -        -        -    found
+race                  -        -        -    found    found
+forgotten             -        -    found        -    found

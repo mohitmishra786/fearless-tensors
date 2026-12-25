@@ -1,0 +1,2 @@
+dog bites man: [0.400, 1.855]
+man bites dog: [0.400, 1.855]

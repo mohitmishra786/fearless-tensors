@@ -1,0 +1,45 @@
+sum_loop:
+    test         rsi, rsi
+    je           .L3
+    lea          rcx, [4*rsi]
+    add          rcx, -4
+    mov          edx, ecx
+    shr          edx, 2
+    inc          edx
+    and          edx, 7
+    je           .L4
+    shl          edx, 2
+    xorps        xmm0, xmm0
+    mov          rax, rdi
+.L1:
+    addss        xmm0, dword ptr [rax]
+    add          rax, 4
+    add          rdx, -4
+    jne          .L1
+    cmp          rcx, 28
+    jae          .L5
+.L2:
+    ret
+.L3:
+    xorps        xmm0, xmm0
+    ret
+.L4:
+    xorps        xmm0, xmm0
+    mov          rax, rdi
+    cmp          rcx, 28
+    jb           .L2
+.L5:
+    lea          rcx, [rdi + 4*rsi]
+.L6:
+    addss        xmm0, dword ptr [rax]
+    addss        xmm0, dword ptr [rax + 4]
+    addss        xmm0, dword ptr [rax + 8]
+    addss        xmm0, dword ptr [rax + 12]
+    addss        xmm0, dword ptr [rax + 16]
+    addss        xmm0, dword ptr [rax + 20]
+    addss        xmm0, dword ptr [rax + 24]
+    addss        xmm0, dword ptr [rax + 28]
+    add          rax, 32
+    cmp          rax, rcx
+    jne          .L6
+    jmp          .L2

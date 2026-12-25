@@ -1,0 +1,7 @@
+byte of      repr(C)  Rust
+dims               0    72
+shape              8     0
+stride            40    32
+data              72    64
+dtype             80    76
+owner             84    80

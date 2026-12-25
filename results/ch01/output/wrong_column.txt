@@ -1,0 +1,4 @@
+slice: 15
+get: None
+thread 'main' panicked at code/ch01/src/bin/wrong_column.rs:14:32:
+[0, 5] is not in shape [3, 4] strides [4, 1] offset 0

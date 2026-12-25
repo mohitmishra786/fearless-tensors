@@ -1,0 +1,6 @@
+The little robot was very excited. He had been waiting for a long time
+for a long time. He was so happy that he started to jump up and down. He
+wanted to go outside and play. The little robot ran around the house,
+exploring the garden. He saw a big tree and decided to
+error: outside of the tensor
+error: the header needs 60816028 bytes, the file has 60816027

@@ -1,0 +1,10 @@
+microseconds for the last word in one layer of 288
+AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+words  EPYC, without  with  Neoverse, without  with
+1                108   124                116   114
+16             1,556  97.3              2,027   118
+64             5,961   101              8,272   128
+128           12,313   110             17,030   141
+256           26,826   127             36,162   164

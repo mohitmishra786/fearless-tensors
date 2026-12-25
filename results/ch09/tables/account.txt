@@ -1,0 +1,9 @@
+AMD EPYC 7763
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+n = 1040                    cycles per step  share
+two units, always busy               0.0625   81 %
+the kernel, more than that           0.0032    4 %
+packing                              0.0027    4 %
+everything else                      0.0084   11 %
+together                             0.0769  100 %

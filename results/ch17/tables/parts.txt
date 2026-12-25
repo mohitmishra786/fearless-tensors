@@ -1,0 +1,9 @@
+microseconds for matmul in Python and for its parts
+AMD EPYC 7763, Python 3.12.3
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+n    from Python  new array  three views  the call
+4           4.33       0.29         1.97      2.01
+16          4.88       0.45         1.94      2.39
+64          20.3       6.05         2.04      11.3
+256          806        257         2.02       403

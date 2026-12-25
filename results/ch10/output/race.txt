@@ -1,0 +1,13 @@
+error: Undefined Behavior: Data race detected between (1) non-atomic
+    write on thread `unnamed-1` and (2) non-atomic read on thread
+    `unnamed-2` at alloc1
+  --> code/ch10/src/bin/race.rs:15:18
+   |
+15 |         unsafe { *self.0 += 1 }
+   |                  ^^^^^^^^^^^^ (2) just happened here
+   |
+help: and (1) occurred earlier here
+  --> code/ch10/src/bin/race.rs:15:18
+   |
+15 |         unsafe { *self.0 += 1 }
+   |                  ^^^^^^^^^^^^

@@ -1,0 +1,12 @@
+.L3:
+    cmp          rdx, rax
+    je           .L5
+    cmp          r8, rax
+    je           .L6
+    movss        xmm1, dword ptr [rsi + 4*rax]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rcx + 4*rax]
+    movss        dword ptr [rcx + 4*rax], xmm1
+    inc          rax
+    cmp          rdi, rax
+    jne          .L3

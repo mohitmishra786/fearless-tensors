@@ -1,0 +1,8 @@
+tokens per second for the first 100 tokens, one thread
+the native program is the one of chapter 16
+rustc 1.100.1, target-cpu generic, profile release, Node
+
+               native  simd.wasm  plain.wasm
+AMD EPYC 7763     294        260          99
+Neoverse-N2       466        348         129
+Apple M1          461        312         138

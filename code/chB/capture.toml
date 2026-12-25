@@ -1,0 +1,5 @@
+# What tools/capture.py stores under results/chB. The output of `lengths`
+# comes from emulated.sh.
+[[compile_fail]]
+name = "channel"
+code = "E0554"

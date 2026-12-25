@@ -1,0 +1,8 @@
+AMD EPYC 7763, rustc 1.100.1, median time of one call
+
+build          sum of squares      axpy  matmul 64  file size
+dev                  9,278 ns  9,028 ns  25,111 us   5,459 kB
+release                896 ns    102 ns     237 us     510 kB
+16 units               902 ns    105 ns     261 us     520 kB
+lto                    880 ns    104 ns     202 us     424 kB
+release, wide          895 ns     64 ns     237 us     510 kB

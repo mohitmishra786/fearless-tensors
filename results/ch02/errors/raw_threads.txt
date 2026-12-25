@@ -1,0 +1,23 @@
+error[E0277]: `NonNull<f32>` cannot be sent between threads safely
+  --> code/ch02/compile_fail/raw_threads.rs:15:17
+   |
+15 |           s.spawn(move || {
+   |             ----- ^------
+   |             |     |
+   |  ___________|_____within this `{closure@raw_threads.rs:15:17}`
+   | |           |
+   | |           required by a bound introduced by this call
+16 | |             let mut x = x;
+17 | |             // SAFETY: the pointer came from the borrow.
+18 | |             unsafe { *x.data.as_mut() = 1.0 }
+19 | |         });
+   | |_________^ `NonNull<f32>` cannot be sent between threads safely
+   |
+   = help: within `{closure@raw_threads.rs:15:17}`, the trait `Send` is
+           not implemented for `NonNull<f32>`
+note: required because it appears within the type `Element<'_>`
+  --> code/ch02/compile_fail/raw_threads.rs:9:5
+   |
+ 8 | struct Element<'a> {
+ 9 |     data: NonNull<f32>,
+   |     ^^^^^^^^^^^^^^^^^^ required by this field

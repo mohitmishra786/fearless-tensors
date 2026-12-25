@@ -1,0 +1,20 @@
+.L6:
+    lea          r15, [r14 + r11]
+    mov          r12, r14
+    imul         r12, r10
+    add          r12, rbx
+    movss        xmm1, dword ptr [rsi + 4*r15]
+    mulss        xmm1, dword ptr [rcx + 4*r12]
+    lea          r15, [r14 + 1]
+    movaps       xmm2, xmm0
+    addss        xmm2, xmm1
+    lea          r12, [r14 + r11]
+    inc          r12
+    add          r14, 2
+    imul         r15, r10
+    add          r15, rbx
+    movss        xmm0, dword ptr [rsi + 4*r12]
+    mulss        xmm0, dword ptr [rcx + 4*r15]
+    addss        xmm0, xmm2
+    cmp          r14, rax
+    jne          .L6

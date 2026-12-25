@@ -1,0 +1,9 @@
+error[E0133]: call to unsafe function `strlen` is unsafe and requires
+    unsafe block
+  --> code/ch11/compile_fail/no_unsafe.rs:10:20
+   |
+10 |     println!("{}", strlen(c"four".as_ptr()));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how
+           to avoid undefined behavior

@@ -1,0 +1,7 @@
+thread 'main' panicked at code/ch17/src/bin/abort.rs:7:5:
+index out of bounds: the len is 2 but the index is 2
+
+thread 'main' panicked at
+    library/core/src/panicking.rs:225:5:
+panic in a function that cannot unwind
+thread caused non-unwinding panic. aborting.

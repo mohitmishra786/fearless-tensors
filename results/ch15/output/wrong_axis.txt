@@ -1,0 +1,4 @@
+right: shape [2, 4, 3]
+  head 1 of word 2: [23.0, 24.0, 25.0]
+wrong: shape [2, 4, 3]
+  head 1 of word 2: [30.0, 31.0, 32.0]

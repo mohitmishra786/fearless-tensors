@@ -1,0 +1,33 @@
+upright: shape [7, 5] strides [5, 1] offset 0
+  #####
+  #....
+  ####.
+  #....
+  #....
+  #....
+  #....
+transposed: shape [5, 7] strides [1, 5] offset 0
+  #######
+  #.#....
+  #.#....
+  #.#....
+  #......
+mirrored: shape [7, 5] strides [5, -1] offset 4
+  #####
+  ....#
+  .####
+  ....#
+  ....#
+  ....#
+  ....#
+turned right: shape [5, 7] strides [1, -5] offset 30
+  #######
+  ....#.#
+  ....#.#
+  ....#.#
+  ......#
+every second: shape [4, 3] strides [10, 2] offset 0
+  ###
+  ##.
+  #..
+  #..

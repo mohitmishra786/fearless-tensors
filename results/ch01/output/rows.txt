@@ -1,0 +1,3 @@
+bytes for the numbers: 16000
+bytes for the headers: 24000
+the third column: [Some(3.0), None]

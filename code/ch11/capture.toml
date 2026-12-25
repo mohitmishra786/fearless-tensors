@@ -1,0 +1,18 @@
+# What tools/capture.py stores under results/ch11.
+[[run]]
+bin = "first_call"
+
+[[run]]
+bin = "fields"
+
+[[compile_fail]]
+name = "no_unsafe"
+code = "E0133"
+until = "^error: aborting"
+
+[[miri]]
+name = "wrong_row"
+bin = "wrong_row"
+from = "error: "
+until = "this indicates a bug"
+replace = [["/home/.*/registry/src/[^/]*/", ""], ["\\^ Undefined Behavior occurred here", "^"], ["( {8,}) {8}(copy_non|\\^)", "\\1\\2"]]

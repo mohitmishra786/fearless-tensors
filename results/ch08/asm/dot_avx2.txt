@@ -1,0 +1,135 @@
+dot_avx2:
+    cmp          rsi, rcx
+    cmovb        rcx, rsi
+    mov          eax, ecx
+    and          eax, 7
+    mov          esi, ecx
+    shr          esi, 3
+    and          esi, 7
+    mov          r8, rcx
+    shr          r8, 6
+    je           .L2
+    shl          r8, 8
+    vxorps       xmm0, xmm0, xmm0
+    xor          r9d, r9d
+    vxorps       xmm1, xmm1, xmm1
+    vxorps       xmm2, xmm2, xmm2
+    vxorps       xmm3, xmm3, xmm3
+    vxorps       xmm4, xmm4, xmm4
+    vxorps       xmm5, xmm5, xmm5
+    vxorps       xmm6, xmm6, xmm6
+    vxorps       xmm7, xmm7, xmm7
+.L1:
+    vmovups      ymm8, ymmword ptr [rdi + r9]
+    vmovups      ymm9, ymmword ptr [rdi + r9 + 32]
+    vmovups      ymm10, ymmword ptr [rdi + r9 + 64]
+    vmovups      ymm11, ymmword ptr [rdi + r9 + 96]
+    vfmadd231ps  ymm6, ymm8, ymmword ptr [rdx + r9]
+    vfmadd231ps  ymm7, ymm9, ymmword ptr [rdx + r9 + 32]
+    vfmadd231ps  ymm5, ymm10, ymmword ptr [rdx + r9 + 64]
+    vfmadd231ps  ymm4, ymm11, ymmword ptr [rdx + r9 + 96]
+    vmovups      ymm8, ymmword ptr [rdi + r9 + 128]
+    vfmadd231ps  ymm3, ymm8, ymmword ptr [rdx + r9 + 128]
+    vmovups      ymm8, ymmword ptr [rdi + r9 + 160]
+    vfmadd231ps  ymm2, ymm8, ymmword ptr [rdx + r9 + 160]
+    vmovups      ymm8, ymmword ptr [rdi + r9 + 192]
+    vfmadd231ps  ymm1, ymm8, ymmword ptr [rdx + r9 + 192]
+    vmovups      ymm8, ymmword ptr [rdi + r9 + 224]
+    vfmadd231ps  ymm0, ymm8, ymmword ptr [rdx + r9 + 224]
+    add          r9, 256
+    cmp          r8, r9
+    jne          .L1
+    vaddps       ymm6, ymm7, ymm6
+    vaddps       ymm5, ymm5, ymm6
+    vaddps       ymm4, ymm4, ymm5
+    vaddps       ymm3, ymm3, ymm4
+    vaddps       ymm2, ymm2, ymm3
+    vaddps       ymm1, ymm1, ymm2
+    vaddps       ymm0, ymm0, ymm1
+    test         rsi, rsi
+    jne          .L3
+    jmp          .L4
+.L2:
+    vxorps       xmm0, xmm0, xmm0
+    test         rsi, rsi
+    je           .L4
+.L3:
+    lea          r9, [4*rcx]
+    movabs       r8, 9223372036854775552
+    and          r8, r9
+    lea          r9, [rdi + r8]
+    add          r8, rdx
+    vmovups      ymm1, ymmword ptr [r9]
+    vfmadd231ps  ymm0, ymm1, ymmword ptr [r8]
+    cmp          esi, 1
+    je           .L4
+    vmovups      ymm1, ymmword ptr [r9 + 32]
+    vfmadd231ps  ymm0, ymm1, ymmword ptr [r8 + 32]
+    cmp          esi, 2
+    je           .L4
+    vmovups      ymm1, ymmword ptr [r9 + 64]
+    vfmadd231ps  ymm0, ymm1, ymmword ptr [r8 + 64]
+    cmp          esi, 3
+    je           .L4
+    vmovups      ymm1, ymmword ptr [r9 + 96]
+    vfmadd231ps  ymm0, ymm1, ymmword ptr [r8 + 96]
+    cmp          esi, 4
+    je           .L4
+    vmovups      ymm1, ymmword ptr [r9 + 128]
+    vfmadd231ps  ymm0, ymm1, ymmword ptr [r8 + 128]
+    cmp          esi, 5
+    je           .L4
+    vmovups      ymm1, ymmword ptr [r9 + 160]
+    vfmadd231ps  ymm0, ymm1, ymmword ptr [r8 + 160]
+    cmp          esi, 6
+    je           .L4
+    vmovups      ymm1, ymmword ptr [r9 + 192]
+    vfmadd231ps  ymm0, ymm1, ymmword ptr [r8 + 192]
+.L4:
+    vextractf128 xmm1, ymm0, 1
+    vmovshdup    xmm2, xmm0
+    vaddss       xmm2, xmm0, xmm2
+    vshufpd      xmm3, xmm0, xmm0, 1
+    vaddss       xmm2, xmm2, xmm3
+    vshufps      xmm0, xmm0, xmm0, 255
+    vaddss       xmm0, xmm2, xmm0
+    vaddss       xmm0, xmm0, xmm1
+    vmovshdup    xmm2, xmm1
+    vaddss       xmm0, xmm0, xmm2
+    vshufpd      xmm2, xmm1, xmm1, 1
+    vaddss       xmm0, xmm0, xmm2
+    vshufps      xmm1, xmm1, xmm1, 255
+    vaddss       xmm0, xmm0, xmm1
+    test         rax, rax
+    je           .L5
+    movabs       rsi, 2305843009213693944
+    and          rcx, rsi
+    vmovss       xmm1, dword ptr [rdi + 4*rcx]
+    vfmadd231ss  xmm0, xmm1, dword ptr [rdx + 4*rcx]
+    cmp          eax, 1
+    je           .L5
+    vmovss       xmm1, dword ptr [rdi + 4*rcx + 4]
+    vfmadd231ss  xmm0, xmm1, dword ptr [rdx + 4*rcx + 4]
+    cmp          eax, 2
+    je           .L5
+    vmovss       xmm1, dword ptr [rdi + 4*rcx + 8]
+    vfmadd231ss  xmm0, xmm1, dword ptr [rdx + 4*rcx + 8]
+    cmp          eax, 3
+    je           .L5
+    vmovss       xmm1, dword ptr [rdi + 4*rcx + 12]
+    vfmadd231ss  xmm0, xmm1, dword ptr [rdx + 4*rcx + 12]
+    cmp          eax, 4
+    je           .L5
+    vmovss       xmm1, dword ptr [rdi + 4*rcx + 16]
+    vfmadd231ss  xmm0, xmm1, dword ptr [rdx + 4*rcx + 16]
+    cmp          eax, 5
+    je           .L5
+    vmovss       xmm1, dword ptr [rdi + 4*rcx + 20]
+    vfmadd231ss  xmm0, xmm1, dword ptr [rdx + 4*rcx + 20]
+    cmp          eax, 6
+    je           .L5
+    vmovss       xmm1, dword ptr [rdi + 4*rcx + 24]
+    vfmadd231ss  xmm0, xmm1, dword ptr [rdx + 4*rcx + 24]
+.L5:
+    vzeroupper
+    ret

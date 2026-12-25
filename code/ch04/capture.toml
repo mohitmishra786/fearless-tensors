@@ -1,0 +1,29 @@
+# What tools/capture.py stores under results/ch04.
+[[asm]]
+name = "ignored"
+function = "ignored"
+
+[[asm]]
+name = "count_up"
+function = "count_up"
+
+[[asm]]
+name = "many_sums"
+function = "many_sums"
+cpu = "x86-64-v3"
+from = "^.L1:"
+until = "vmovups"
+
+[[asm]]
+name = "many_sums-arm"
+function = "many_sums"
+arch = "aarch64"
+from = "^.L1:"
+until = "stp"
+
+[[asm]]
+name = "from_arrays"
+function = "from_arrays"
+arch = "aarch64"
+from = "^.L1:"
+lines = 16

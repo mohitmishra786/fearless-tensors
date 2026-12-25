@@ -1,0 +1,13 @@
+AMD EPYC 7763
+rustc 1.100.1, target-cpu generic, profile release
+
+exp               numbers checked  largest error     at x =
+ours                2,239,852,710       1.22 ulp     -59.95
+with mul_add          139,990,796       0.92 ulp     -71.04
+standard library      139,990,796       0.50 ulp  -0.007126
+3 terms               139,990,796       9426 ulp      37.08
+4 terms               139,990,796        661 ulp     -2.426
+5 terms               139,990,796      39.46 ulp     -16.98
+6 terms               139,990,796       3.04 ulp     -5.198
+7 terms               139,990,796       1.20 ulp       15.6
+8 terms               139,990,796       1.14 ulp     -60.65

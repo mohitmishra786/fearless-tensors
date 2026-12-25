@@ -1,0 +1,19 @@
+# cpu: Neoverse-N2
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 65536 bytes
+# L2: 1048576 bytes
+# L3: 134217728 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, aarch64
+# rustc: 1.100.1
+# target-cpu: generic
+# profile: release
+# commit: 3330195900b50488c74d88bad8988d31ef5782c9
+# date: 2026-12-25
+version,bytes,median_ns,low_ns,high_ns
+read,67108864,24589254.000,24235467.000,24711778.000
+read into old memory,67108864,4750253.000,4691051.000,4790711.000
+read and copy,67108864,47492280.000,47386707.000,47583554.000
+map,67108864,3776.000,3624.000,4320.000
+map and look at all,67108864,2617619.000,2427221.000,2819424.000
+look at all,67108864,2189845.000,2092738.000,2287384.000

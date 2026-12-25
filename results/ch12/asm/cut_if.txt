@@ -1,0 +1,12 @@
+.L2:
+    vcmpnltps    ymm1, ymm0, ymmword ptr [rdi + 4*r9]
+    vcmpnltps    ymm2, ymm0, ymmword ptr [rdi + 4*r9 + 32]
+    vcmpnltps    ymm3, ymm0, ymmword ptr [rdi + 4*r9 + 64]
+    vcmpnltps    ymm4, ymm0, ymmword ptr [rdi + 4*r9 + 96]
+    vmaskmovps   ymmword ptr [rdi + 4*r9], ymm1, ymm0
+    vmaskmovps   ymmword ptr [rdi + 4*r9 + 32], ymm2, ymm0
+    vmaskmovps   ymmword ptr [rdi + 4*r9 + 64], ymm3, ymm0
+    vmaskmovps   ymmword ptr [rdi + 4*r9 + 96], ymm4, ymm0
+    add          r9, 32
+    cmp          r8, r9
+    jne          .L2

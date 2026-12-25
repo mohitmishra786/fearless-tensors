@@ -1,0 +1,4 @@
+[256, 288]      strides [288, 1]
+[256, 6, 48]    strides [288, 48, 1]
+[6, 256, 48]    strides [48, 288, 1]
+head 2 of word 7 has 48 numbers

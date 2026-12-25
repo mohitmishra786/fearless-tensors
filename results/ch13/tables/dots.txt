@@ -1,0 +1,14 @@
+cycles for one number, rows of 4096 in L1 or L2
+AMD EPYC 7763, AMD EPYC 9V45, Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+format                          EPYC  new EPYC  Neoverse
+f32                            0.181     0.158     0.241
+bf16                           0.212     0.182     0.480
+f16, bits moved by hand        0.804     0.550     3.625
+f16, instruction vcvtph2ps     0.175     0.158         -
+i8, safe, for every processor  0.770     0.554     0.221
+i8, the same for AVX2          0.166     0.174         -
+i8, pairs with 16 bits         0.081     0.073         -
+i8, VNNI                           -     0.059         -
+i8, safe, for sdot                 -         -     0.071

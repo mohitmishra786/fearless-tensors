@@ -1,0 +1,22 @@
+# What tools/capture.py stores under results/ch17.
+[[run]]
+bin = "abort"
+status = "fails"
+stderr = true
+drop = '^\s+\d+:|^\s+[<a-z]|^stack backtrace'
+replace = [['/rustc/\w+/', '']]
+
+[[compile_fail]]
+name = "wildcard"
+code = "E0004"
+
+[[compile_fail]]
+name = "general"
+code = "E0277"
+until = "^help"
+
+[[script]]
+name = "story"
+
+[[script]]
+name = "twice"

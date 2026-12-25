@@ -1,0 +1,6 @@
+    lea          r9, [rdi - 1]
+    cmp          r8, rdx
+    mov          rax, rdx
+    cmovb        rax, r8
+    cmp          rax, r9
+    cmovae       rax, r9

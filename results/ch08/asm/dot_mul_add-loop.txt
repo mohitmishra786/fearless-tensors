@@ -1,0 +1,8 @@
+.L5:
+    movss        xmm0, dword ptr [r14 + 4*r15]
+    movss        xmm1, dword ptr [rbx + 4*r15]
+    call         r12
+    movaps       xmm2, xmm0
+    inc          r15
+    cmp          r13, r15
+    jne          .L5

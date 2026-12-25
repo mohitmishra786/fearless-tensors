@@ -1,0 +1,13 @@
+count_up:
+    test         rdi, rdi
+    je           .L1
+    lea          rax, [rdi - 1]
+    lea          rcx, [rdi - 2]
+    mul          rcx
+    shld         rdx, rax, 63
+    lea          rax, [rdi + rdx]
+    dec          rax
+    ret
+.L1:
+    xor          eax, eax
+    ret

@@ -1,0 +1,8 @@
+cycles per element, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+exp of 1024 numbers  EPYC  Neoverse
+standard library     9.57     10.27
+ours                 4.92      7.25
+ours in run          2.62      7.29
+with mul_add         1.59      5.64

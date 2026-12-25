@@ -1,0 +1,5 @@
+write_both:
+    mov          dword ptr [rdi], 1
+    mov          dword ptr [rsi], 2
+    mov          eax, 1
+    ret

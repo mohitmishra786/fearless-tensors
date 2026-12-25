@@ -1,0 +1,9 @@
+ignored:
+    sub          rsp, 24
+    call         qword ptr [rip + std::time::Instant::now]
+    mov          qword ptr [rsp + 8], rax
+    mov          dword ptr [rsp + 16], edx
+    lea          rdi, [rsp + 8]
+    call         qword ptr [rip + std::time::Instant::elapsed]
+    add          rsp, 24
+    ret

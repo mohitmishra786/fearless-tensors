@@ -1,0 +1,16 @@
+# cpu: AMD EPYC 9V74 80-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 1048576 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# rustc: 1.100.1
+# target-cpu: generic
+# profile: release
+# commit: 0b1c9eba0b034f50dd73fc02c52798716fdeb685
+# date: 2026-12-25
+what,median_ns,low_ns,high_ns
+one call of now,23.280,23.279,23.892
+smallest difference,20.000,20.000,30.000
+cycles per ns,3.820,3.820,3.820

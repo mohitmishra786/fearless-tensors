@@ -1,0 +1,10 @@
+error: Undefined Behavior: constructing invalid value of type u32:
+    encountered uninitialized memory, but expected an integer
+  --> code/ch03/src/bin/planted.rs:61:25
+   |
+61 |     let last = unsafe { black_box(row)[3].assume_init() };
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Undefined
+   |                                    Behavior occurred here
+   |
+   = help: this indicates a bug in the program: it performed an invalid
+           operation, and caused Undefined Behavior

@@ -1,0 +1,19 @@
+[package]
+name = "tensor"
+description = "The tensor library of the book Fearless Tensors"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# ANCHOR: features
+[features]
+testing = [] # random tensors and an error bound, for tests
+# ANCHOR_END: features
+
+[dev-dependencies]
+tensor = { path = ".", features = ["testing"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,32 @@
+count_array:
+    test         rsi, rsi
+    je           .L4
+    mov          rcx, rsi
+    mov          rax, rdi
+    and          rcx, 3
+    je           .L2
+    mov          rax, rdi
+.L1:
+    movzx        r8d, byte ptr [rax]
+    inc          rax
+    inc          dword ptr [rdx + 4*r8]
+    dec          rcx
+    jne          .L1
+.L2:
+    cmp          rsi, 4
+    jb           .L4
+    add          rdi, rsi
+.L3:
+    movzx        ecx, byte ptr [rax]
+    inc          dword ptr [rdx + 4*rcx]
+    movzx        ecx, byte ptr [rax + 1]
+    inc          dword ptr [rdx + 4*rcx]
+    movzx        ecx, byte ptr [rax + 2]
+    inc          dword ptr [rdx + 4*rcx]
+    movzx        ecx, byte ptr [rax + 3]
+    add          rax, 4
+    inc          dword ptr [rdx + 4*rcx]
+    cmp          rax, rdi
+    jne          .L3
+.L4:
+    ret

@@ -1,0 +1,6 @@
+microseconds, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+softmax of 32000 scores   EPYC  Neoverse
+the formula              133.3     129.8
+ours                      55.6      78.7

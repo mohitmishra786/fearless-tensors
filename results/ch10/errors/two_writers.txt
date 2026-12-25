@@ -1,0 +1,17 @@
+error[E0499]: cannot borrow `c` as mutable more than once at a time
+  --> code/ch10/compile_fail/two_writers.rs:10:17
+   |
+ 8 |     thread::scope(|s| {
+   |                    - has type `&'1 Scope<'1, '_>`
+ 9 |         s.spawn(|| c[0] += 1.0);
+   |         -----------------------
+   |         |       |  |
+   |         |       |  first borrow occurs due to use of `c` in closure
+   |         |       first mutable borrow occurs here
+   |         argument requires that `c` is borrowed for `'1`
+10 |         s.spawn(|| c[0] += 1.0);
+   |                 ^^ - second borrow occurs due to use of `c` in
+   |                      closure
+   |                 |
+   |                 second mutable borrow occurs here
+   |

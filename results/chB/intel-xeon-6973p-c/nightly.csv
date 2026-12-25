@@ -1,0 +1,20 @@
+# cpu: Intel(R) Xeon(R) 6973P-C
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 49152 bytes
+# L2: 2097152 bytes
+# L3: 503316480 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# target-cpu: generic
+# profile: release
+# commit: 01e9e19b7d9155fdc649f23fb3da19684e158469
+# date: 2026-12-25
+# rustc: nightly-2026-12-20
+# sve: 
+what,version,n,ghz,median_ns,low_ns,high_ns
+dot,library,3072,4.0998,86.698,84.176,88.677
+dot,portable,3072,4.0998,83.357,81.685,86.875
+dot,avx512,3072,4.0998,67.756,67.615,69.874
+dot,portable avx512,3072,4.0995,66.220,66.156,68.675
+bytes,AvxVnni,524288,4.0996,17315.438,17126.500,17859.375
+bytes,Amx,524288,4.0995,426.920,426.395,451.279

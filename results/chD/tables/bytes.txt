@@ -1,0 +1,13 @@
+bytes.rs
+
+sum: 5 blocks
+  needs   only `all` makes a value of this type, and it has asked the
+          processor for the features of this way.
+  who     `Bytes::all`, the only way to this type
+  gain    0.081 cycles for a number, and 0.770 without it (chapter 13)
+load: block
+  needs   the array has the 32 bytes that are read.
+  who     the type: a reference to an array of 32
+  gain    part of the same kernels
+total: block
+  needs   the array has room for 32 bytes.

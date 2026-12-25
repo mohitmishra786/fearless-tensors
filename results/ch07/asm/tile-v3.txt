@@ -1,0 +1,108 @@
+tile:
+    push         r14
+    push         rbx
+    push         rax
+    cmp          rdx, r8
+    ja           .L5
+    mov          rax, r8
+    sub          rax, rsi
+    jb           .L9
+    cmp          rdx, rax
+    ja           .L6
+    lea          r10, [rsi + rsi]
+    mov          rax, r8
+    sub          rax, r10
+    jb           .L7
+    cmp          rdx, rax
+    ja           .L6
+    lea          r11, [rsi + 2*rsi]
+    mov          rax, r8
+    sub          rax, r11
+    jb           .L8
+    cmp          rdx, rax
+    ja           .L6
+    test         rsi, rsi
+    je           .L10
+    test         rdx, rdx
+    je           .L2
+    mov          rax, qword ptr [rsp + 32]
+    lea          r8, [rcx + 4*r10]
+    lea          r10, [rcx + 4*rsi]
+    lea          r11, [rcx + 4*r11]
+    vxorps       xmm0, xmm0, xmm0
+    xor          ebx, ebx
+    vxorps       xmm1, xmm1, xmm1
+    vxorps       xmm2, xmm2, xmm2
+    vxorps       xmm3, xmm3, xmm3
+.L1:
+    test         rax, rax
+    je           .L3
+    cmp          rax, rsi
+    mov          r14, rsi
+    cmovb        r14, rax
+    cmp          r14, 8
+    jb           .L4
+    vmovups      ymm4, ymmword ptr [r9]
+    vbroadcastss ymm5, dword ptr [rcx + 4*rbx]
+    vmulps       ymm5, ymm5, ymm4
+    vaddps       ymm0, ymm0, ymm5
+    vbroadcastss ymm5, dword ptr [r10 + 4*rbx]
+    vmulps       ymm5, ymm5, ymm4
+    vaddps       ymm1, ymm1, ymm5
+    vbroadcastss ymm5, dword ptr [r8 + 4*rbx]
+    vmulps       ymm5, ymm5, ymm4
+    vaddps       ymm2, ymm2, ymm5
+    vbroadcastss ymm5, dword ptr [r11 + 4*rbx]
+    inc          rbx
+    sub          rax, r14
+    lea          r9, [r9 + 4*r14]
+    vmulps       ymm4, ymm5, ymm4
+    vaddps       ymm3, ymm3, ymm4
+    cmp          rdx, rbx
+    jne          .L1
+    jmp          .L3
+.L2:
+    vxorps       xmm0, xmm0, xmm0
+    vxorps       xmm1, xmm1, xmm1
+    vxorps       xmm2, xmm2, xmm2
+    vxorps       xmm3, xmm3, xmm3
+.L3:
+    vmovups      ymmword ptr [rdi], ymm0
+    vmovups      ymmword ptr [rdi + 32], ymm1
+    vmovups      ymmword ptr [rdi + 64], ymm2
+    vmovups      ymmword ptr [rdi + 96], ymm3
+    add          rsp, 8
+    pop          rbx
+    pop          r14
+    vzeroupper
+    ret
+.L4:
+    lea          rdi, [rip + .Ldata7]
+    lea          rdx, [rip + .Ldata8]
+    mov          esi, 12
+    vzeroupper
+    call         qword ptr [rip + core::option::expect_failed]
+.L5:
+    mov          rax, r8
+.L6:
+    lea          rcx, [rip + .Ldata4]
+    xor          edi, edi
+    mov          rsi, rdx
+    mov          rdx, rax
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L7:
+    mov          rsi, r10
+    jmp          .L9
+.L8:
+    mov          rsi, r11
+.L9:
+    lea          rcx, [rip + .Ldata5]
+    mov          rdi, rsi
+    mov          rsi, r8
+    mov          rdx, r8
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L10:
+    lea          rdi, [rip + .Ldata0]
+    lea          rdx, [rip + .Ldata6]
+    mov          esi, 55
+    call         qword ptr [rip + core::panicking::panic_fmt]

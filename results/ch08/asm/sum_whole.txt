@@ -1,0 +1,45 @@
+sum_whole:
+    test         rsi, rsi
+    je           .L5
+    lea          rdx, [4*rsi]
+    add          rdx, -4
+    xor          eax, eax
+    mov          rcx, rdi
+    cmp          rdx, 28
+    jb           .L2
+    shr          rdx, 2
+    inc          rdx
+    mov          r8, rdx
+    and          r8, -8
+    lea          rcx, [rdi + 4*r8]
+    pxor         xmm0, xmm0
+    xor          eax, eax
+    pxor         xmm1, xmm1
+.L1:
+    movdqu       xmm2, xmmword ptr [rdi + 4*rax]
+    paddd        xmm1, xmm2
+    movdqu       xmm2, xmmword ptr [rdi + 4*rax + 16]
+    paddd        xmm0, xmm2
+    add          rax, 8
+    cmp          r8, rax
+    jne          .L1
+    paddd        xmm0, xmm1
+    pshufd       xmm1, xmm0, 238
+    paddd        xmm1, xmm0
+    pshufd       xmm0, xmm1, 85
+    paddd        xmm0, xmm1
+    movd         eax, xmm0
+    cmp          rdx, r8
+    je           .L4
+.L2:
+    lea          rdx, [rdi + 4*rsi]
+.L3:
+    add          eax, dword ptr [rcx]
+    add          rcx, 4
+    cmp          rcx, rdx
+    jne          .L3
+.L4:
+    ret
+.L5:
+    xor          eax, eax
+    ret

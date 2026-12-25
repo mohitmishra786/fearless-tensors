@@ -1,0 +1,22 @@
+# cpu: Neoverse-N2
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 65536 bytes
+# L2: 1048576 bytes
+# L3: 134217728 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, aarch64
+# rustc: 1.100.1
+# target-cpu: generic
+# profile: release
+# commit: 516112ac5cbdf33e4eee5e99bec02391ab6f76c9
+# date: 2026-12-25
+version,n,ghz,median_ns,low_ns,high_ns
+generic,16,3.3954,3.501,3.485,3.509
+dyn for each element,16,3.3954,16.179,16.106,16.398
+dyn for the slice,16,3.3954,3.535,3.531,3.561
+generic,1024,3.3955,100.742,100.699,100.769
+dyn for each element,1024,3.3953,672.898,672.646,676.631
+dyn for the slice,1024,3.3955,100.960,100.617,101.066
+index,16384,3.3955,53699.750,53433.750,53974.000
+row,16384,3.3954,4101.625,4079.375,4123.141
+column,16384,3.3954,5901.578,5881.828,5935.453

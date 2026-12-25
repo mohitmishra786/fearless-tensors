@@ -1,0 +1,97 @@
+# cpu: Neoverse-N2
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 65536 bytes
+# L2: 1048576 bytes
+# L3: 134217728 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, aarch64
+# rustc: 1.100.1
+# target-cpu: generic
+# profile: release
+# commit: 88fced0b7e9cba5a43c3c74bc22a556eddb7e65d
+# date: 2026-12-25
+order,n,event,count
+none,32,l1d_cache_refill:u,2821
+none,32,l2d_cache_refill:u,0
+none,32,cycles:u,361334
+ijp,32,l1d_cache_refill:u,2934
+ijp,32,l2d_cache_refill:u,0
+ijp,32,cycles:u,487748
+jip,32,l1d_cache_refill:u,2828
+jip,32,l2d_cache_refill:u,0
+jip,32,cycles:u,493311
+ipj,32,l1d_cache_refill:u,2824
+ipj,32,l2d_cache_refill:u,0
+ipj,32,cycles:u,338062
+pij,32,l1d_cache_refill:u,2759
+pij,32,l2d_cache_refill:u,0
+pij,32,cycles:u,342225
+jpi,32,l1d_cache_refill:u,2866
+jpi,32,l2d_cache_refill:u,0
+jpi,32,cycles:u,413566
+pji,32,l1d_cache_refill:u,2874
+pji,32,l2d_cache_refill:u,0
+pji,32,cycles:u,407637
+none,256,l1d_cache_refill:u,3974
+none,256,l2d_cache_refill:u,0
+none,256,cycles:u,391843
+ijp,256,l1d_cache_refill:u,16825409
+ijp,256,l2d_cache_refill:u,0
+ijp,256,cycles:u,116548118
+jip,256,l1d_cache_refill:u,13864971
+jip,256,l2d_cache_refill:u,0
+jip,256,cycles:u,116641936
+ipj,256,l1d_cache_refill:u,21864
+ipj,256,l2d_cache_refill:u,0
+ipj,256,cycles:u,7984320
+pij,256,l1d_cache_refill:u,55864
+pij,256,l2d_cache_refill:u,0
+pij,256,cycles:u,8537938
+jpi,256,l1d_cache_refill:u,29789236
+jpi,256,l2d_cache_refill:u,0
+jpi,256,cycles:u,121278332
+pji,256,l1d_cache_refill:u,27901799
+pji,256,l2d_cache_refill:u,0
+pji,256,cycles:u,121313023
+none,272,l1d_cache_refill:u,4012
+none,272,l2d_cache_refill:u,0
+none,272,cycles:u,396642
+ijp,272,l1d_cache_refill:u,294643
+ijp,272,l2d_cache_refill:u,0
+ijp,272,cycles:u,136512255
+jip,272,l1d_cache_refill:u,91056
+jip,272,l2d_cache_refill:u,0
+jip,272,cycles:u,136776739
+ipj,272,l1d_cache_refill:u,63481
+ipj,272,l2d_cache_refill:u,0
+ipj,272,cycles:u,9427736
+pij,272,l1d_cache_refill:u,26334
+pij,272,l2d_cache_refill:u,0
+pij,272,cycles:u,10060233
+jpi,272,l1d_cache_refill:u,761983
+jpi,272,l2d_cache_refill:u,0
+jpi,272,cycles:u,63000353
+pji,272,l1d_cache_refill:u,519849
+pji,272,l2d_cache_refill:u,0
+pji,272,cycles:u,63276253
+none,1024,l1d_cache_refill:u,21414
+none,1024,l2d_cache_refill:u,0
+none,1024,cycles:u,1412356
+ijp,1024,l1d_cache_refill:u,1075679324
+ijp,1024,l2d_cache_refill:u,0
+ijp,1024,cycles:u,7882814486
+jip,1024,l1d_cache_refill:u,1057338205
+jip,1024,l2d_cache_refill:u,0
+jip,1024,cycles:u,7919172021
+ipj,1024,l1d_cache_refill:u,2030158
+ipj,1024,l2d_cache_refill:u,0
+ipj,1024,cycles:u,429366550
+pij,1024,l1d_cache_refill:u,1148772
+pij,1024,l2d_cache_refill:u,0
+pij,1024,cycles:u,476601031
+jpi,1024,l1d_cache_refill:u,2361496524
+jpi,1024,l2d_cache_refill:u,0
+jpi,1024,cycles:u,16277410563
+pji,1024,l1d_cache_refill:u,2394364207
+pji,1024,l2d_cache_refill:u,0
+pji,1024,cycles:u,16267745430

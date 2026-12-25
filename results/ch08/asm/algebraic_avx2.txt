@@ -1,0 +1,83 @@
+algebraic_avx2:
+    cmp          rsi, rcx
+    cmovb        rcx, rsi
+    test         rcx, rcx
+    je           .L1
+    cmp          rcx, 4
+    jae          .L2
+    vxorps       xmm0, xmm0, xmm0
+    xor          eax, eax
+    jmp          .L7
+.L1:
+    vxorps       xmm0, xmm0, xmm0
+    ret
+.L2:
+    movabs       rsi, 2305843009213693920
+    cmp          rcx, 32
+    jae          .L3
+    vxorps       xmm0, xmm0, xmm0
+    xor          eax, eax
+    jmp          .L5
+.L3:
+    mov          rax, rcx
+    and          rax, rsi
+    lea          r8, [4*rcx]
+    and          r8, -128
+    vxorps       xmm0, xmm0, xmm0
+    xor          r9d, r9d
+    vxorps       xmm1, xmm1, xmm1
+    vxorps       xmm2, xmm2, xmm2
+    vxorps       xmm3, xmm3, xmm3
+.L4:
+    vmovups      ymm4, ymmword ptr [rdx + r9]
+    vmovups      ymm5, ymmword ptr [rdx + r9 + 32]
+    vmovups      ymm6, ymmword ptr [rdx + r9 + 64]
+    vmovups      ymm7, ymmword ptr [rdx + r9 + 96]
+    vfmadd231ps  ymm0, ymm4, ymmword ptr [rdi + r9]
+    vfmadd231ps  ymm1, ymm5, ymmword ptr [rdi + r9 + 32]
+    vfmadd231ps  ymm2, ymm6, ymmword ptr [rdi + r9 + 64]
+    vfmadd231ps  ymm3, ymm7, ymmword ptr [rdi + r9 + 96]
+    sub          r9, -128
+    cmp          r8, r9
+    jne          .L4
+    vaddps       ymm0, ymm1, ymm0
+    vaddps       ymm1, ymm3, ymm2
+    vaddps       ymm0, ymm1, ymm0
+    vextractf128 xmm1, ymm0, 1
+    vaddps       xmm0, xmm0, xmm1
+    vshufpd      xmm1, xmm0, xmm0, 1
+    vaddps       xmm0, xmm0, xmm1
+    vmovshdup    xmm1, xmm0
+    vaddss       xmm0, xmm0, xmm1
+    cmp          rcx, rax
+    je           .L9
+    test         cl, 28
+    je           .L7
+.L5:
+    mov          r8, rax
+    add          rsi, 28
+    mov          rax, rsi
+    and          rax, rcx
+    vxorps       xmm1, xmm1, xmm1
+    vblendps     xmm0, xmm1, xmm0, 1
+.L6:
+    vmovups      xmm1, xmmword ptr [rdx + 4*r8]
+    vfmadd231ps  xmm0, xmm1, xmmword ptr [rdi + 4*r8]
+    add          r8, 4
+    cmp          rax, r8
+    jne          .L6
+    vshufpd      xmm1, xmm0, xmm0, 1
+    vaddps       xmm0, xmm0, xmm1
+    vmovshdup    xmm1, xmm0
+    vaddss       xmm0, xmm0, xmm1
+    jmp          .L8
+.L7:
+    vmovss       xmm1, dword ptr [rdx + 4*rax]
+    vfmadd231ss  xmm0, xmm1, dword ptr [rdi + 4*rax]
+    inc          rax
+.L8:
+    cmp          rcx, rax
+    jne          .L7
+.L9:
+    vzeroupper
+    ret

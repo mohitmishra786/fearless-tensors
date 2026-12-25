@@ -1,0 +1,12 @@
+cycles for one dot product of n floats
+Intel Xeon 6975P-C, Neoverse-N2
+
+n   Xeon: AVX2  AVX-512, loop  with mask  Neoverse: NEON  SVE
+1           30             19         11              15    7
+7           33             24         12              17    9
+15          34             46         12              18   14
+16          31             20         12              17   14
+17          31             22         14              18   16
+31          35             44         14              23   22
+33          32             23         18              24   24
+63          36             47         20              39   38

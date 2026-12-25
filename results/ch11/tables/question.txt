@@ -1,0 +1,9 @@
+AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+n = 1040, percent of the peak  EPYC  Neoverse
+ours                           85 %      79 %
+matrixmultiply                 84 %      92 %
+faer                           87 %      95 %
+OpenBLAS                       93 %      95 %
+C library                      88 %      90 %

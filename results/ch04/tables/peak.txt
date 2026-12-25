@@ -1,0 +1,10 @@
+rustc 1.100.1, profile release, target-cpu x86-64-v3 on x86-64,
+native on Arm64, one thread
+
+processor         loop  expected  cycles  expected  flops/cycle
+AMD EPYC 7763  one sum         4    3.99         4          4.0
+AMD EPYC 7763  12 sums         6    6.03        32         31.9
+Neoverse-N2    one sum         2    1.99         4          4.0
+Neoverse-N2    12 sums        12   12.01        16         16.0
+Apple M1       one sum         4    3.76         2          2.1
+Apple M1       12 sums         6    5.41        32         35.5

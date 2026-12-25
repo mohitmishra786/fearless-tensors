@@ -1,0 +1,63 @@
+# Records which processors the runners really have. results/machines.md has
+# the summary. It runs by hand, and when this file changes.
+name: probe
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        sample: [1, 2, 3, 4, 5, 6]
+        include:
+          - { os: ubuntu-24.04, sample: 7 }
+          - { os: ubuntu-24.04, sample: 8 }
+          - { os: macos-15, sample: 1 }
+          - { os: macos-15, sample: 2 }
+          - { os: macos-15-intel, sample: 1 }
+          - { os: windows-2025, sample: 1 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Machine
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            pwsh -c "Get-CimInstance Win32_Processor | Format-List Name,NumberOfCores,NumberOfLogicalProcessors"
+          else
+            sh tools/machine.sh
+          fi
+      - name: Features
+        shell: bash
+        run: |
+          case $RUNNER_OS in
+          macOS)
+            sysctl hw.ncpu hw.pagesize hw.cachelinesize
+            sysctl hw 2>/dev/null | grep -iE 'cache|perflevel' || true
+            sysctl hw.optional 2>/dev/null | grep -iE 'dotprod|i8mm|bf16|sme|avx|fma' || true ;;
+          Linux)
+            lscpu -C
+            lscpu | grep -E 'Thread|Core|Socket|Model|MHz' || true
+            for f in avx2 fma f16c avx512f avx512_vnni avx512_vl avx_vnni amx_int8 \
+                     asimddp i8mm bf16 sve sve2 sme; do
+              grep -qwm1 "$f" /proc/cpuinfo && echo "has $f" || echo "no  $f"
+            done
+            cat /sys/kernel/mm/transparent_hugepage/enabled ;;
+          esac
+      - name: Hardware counters
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq "linux-tools-$(uname -r)" || true
+          sudo sysctl kernel.perf_event_paranoid=-1
+          for e in cycles:u instructions:u L1-dcache-load-misses:u l2d_cache_refill:u \
+                   branch-misses:u cache-misses:u dTLB-load-misses:u; do
+            perf stat -x, -e "$e" -- ls 2>&1 >/dev/null | cut -d, -f1,3 || true
+          done

@@ -1,0 +1,27 @@
+# What tools/capture.py stores under results/ch16.
+[[run]]
+bin = "write"
+wrap = true
+
+[[run]]
+bin = "pieces"
+
+# With temperature 2 the text depends on the last bits of the scores.
+[[run]]
+bin = "chance"
+host = "x86_64"
+wrap = true
+
+[[run]]
+bin = "chance"
+name = "chance-arm"
+host = "aarch64"
+from = "^2.0"
+wrap = true
+
+[[run]]
+bin = "letters"
+wrap = true
+
+[[script]]
+name = "reference"

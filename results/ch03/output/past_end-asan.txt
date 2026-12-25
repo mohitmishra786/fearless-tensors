@@ -1,0 +1,8 @@
+ERROR: AddressSanitizer: heap-buffer-overflow on address 0x... at pc
+    0x... bp 0x... sp 0x...
+READ of size 4 at 0x... thread T0
+    #0 0x... in planted::past_end code/ch03/src/bin/planted.rs:26:35
+
+0x... is located 0 bytes after 24-byte region [0x...,0x...)
+allocated by thread T0 here:
+    #0 0x... in malloc

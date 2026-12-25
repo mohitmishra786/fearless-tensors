@@ -1,0 +1,15 @@
+# cpu: Neoverse-N2
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 65536 bytes
+# L2: 1048576 bytes
+# L3: 134217728 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, aarch64
+# rustc: 1.100.1
+# target-cpu: generic
+# profile: release
+# commit: 61591c9cb8492d43073a6e5c325173a4d6efea0b
+# date: 2026-12-25
+version,steps,ghz,median_ns,low_ns,high_ns
+inside,12288,3.3954,547.955,547.832,551.158
+outside,12288,3.3955,546.564,546.455,549.564

@@ -1,0 +1,6 @@
+cycles to add a tile of 6 x 16, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+columns of c  EPYC, view  slice  Neoverse, view  slice
+64                   137     65             128     49
+1040                 142     67             133     63

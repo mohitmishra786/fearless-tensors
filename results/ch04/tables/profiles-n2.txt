@@ -1,0 +1,8 @@
+Neoverse-N2, rustc 1.100.1, median time of one call
+
+build          sum of squares      axpy  matmul 64  file size
+dev                  6,140 ns  8,359 ns  45,302 us   5,550 kB
+release                581 ns    101 ns     243 us     549 kB
+16 units               593 ns    102 ns     247 us     558 kB
+lto                    575 ns    100 ns     168 us     449 kB
+release, wide          518 ns    101 ns     246 us     549 kB

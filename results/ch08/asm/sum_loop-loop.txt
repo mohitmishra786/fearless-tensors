@@ -1,0 +1,12 @@
+.L6:
+    addss        xmm0, dword ptr [rax]
+    addss        xmm0, dword ptr [rax + 4]
+    addss        xmm0, dword ptr [rax + 8]
+    addss        xmm0, dword ptr [rax + 12]
+    addss        xmm0, dword ptr [rax + 16]
+    addss        xmm0, dword ptr [rax + 20]
+    addss        xmm0, dword ptr [rax + 24]
+    addss        xmm0, dword ptr [rax + 28]
+    add          rax, 32
+    cmp          rax, rcx
+    jne          .L6

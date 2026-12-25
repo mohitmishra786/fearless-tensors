@@ -1,0 +1,159 @@
+ipj:
+    push         rbp
+    push         r15
+    push         r14
+    push         r13
+    push         r12
+    push         rbx
+    sub          rsp, 88
+    mov          qword ptr [rsp + 16], rcx
+    mov          qword ptr [rsp + 24], rdx
+    test         rdi, rdi
+    je           .L7
+    mov          rax, qword ptr [rsp + 144]
+    lea          r14, [r9 + 16]
+    mov          rcx, qword ptr [rsp + 16]
+    add          rcx, 16
+    mov          qword ptr [rsp + 32], rcx
+    xor          edx, edx
+    xor          r12d, r12d
+    xor          r10d, r10d
+.L1:
+    cmp          rax, r12
+    mov          rcx, r12
+    cmova        rcx, rax
+    mov          qword ptr [rsp + 48], rdx
+    add          rcx, rdx
+    mov          qword ptr [rsp + 72], rcx
+    mov          rcx, rdi
+    imul         rcx, r10
+    mov          r11, rax
+    mov          qword ptr [rsp + 64], rcx
+    sub          r11, rcx
+    mov          ecx, 0
+    cmovb        r11, rcx
+    mov          qword ptr [rsp + 56], r11
+    inc          r10
+    mov          qword ptr [rsp + 40], r10
+    mov          r15, qword ptr [rsp + 16]
+    mov          rdx, qword ptr [rsp + 32]
+    xor          r10d, r10d
+    xor          ebx, ebx
+    xor          r13d, r13d
+.L2:
+    mov          qword ptr [rsp + 8], r13
+    cmp          r8, rbx
+    mov          r11, rbx
+    cmova        r11, r8
+    mov          qword ptr [rsp + 80], r10
+    add          r11, r10
+    mov          rcx, qword ptr [rsp + 72]
+    cmp          rcx, r11
+    cmovb        r11, rcx
+    lea          r13, [rdi - 1]
+    cmp          r11, r13
+    cmovae       r11, r13
+    mov          rcx, rdi
+    imul         rcx, qword ptr [rsp + 8]
+    mov          r10, r8
+    sub          r10, rcx
+    mov          ebp, 0
+    cmovae       rbp, r10
+    mov          rcx, qword ptr [rsp + 56]
+    cmp          rcx, rbp
+    cmovb        rbp, rcx
+    cmp          rbp, r13
+    cmovae       rbp, r13
+    mov          r13, qword ptr [rsp + 8]
+    mov          rcx, qword ptr [rsp + 64]
+    lea          r10, [rcx + r13]
+    cmp          r10, qword ptr [rsp + 24]
+    jae          .L10
+    inc          rbp
+    cmp          rbp, 9
+    jae          .L3
+    xor          ebp, ebp
+    jmp          .L5
+.L3:
+    mov          ecx, ebp
+    and          ecx, 7
+    mov          r13d, 8
+    cmove        rcx, r13
+    sub          rbp, rcx
+    movss        xmm0, dword ptr [rsi + 4*r10]
+    shufps       xmm0, xmm0, 0
+    sub          r11, rcx
+    inc          r11
+    xor          ecx, ecx
+.L4:
+    movups       xmm1, xmmword ptr [rdx + 4*rcx - 16]
+    movups       xmm2, xmmword ptr [rdx + 4*rcx]
+    mulps        xmm1, xmm0
+    mulps        xmm2, xmm0
+    movups       xmm3, xmmword ptr [r14 + 4*rcx - 16]
+    addps        xmm3, xmm1
+    movups       xmm1, xmmword ptr [r14 + 4*rcx]
+    addps        xmm1, xmm2
+    movups       xmmword ptr [r14 + 4*rcx - 16], xmm3
+    movups       xmmword ptr [r14 + 4*rcx], xmm1
+    add          rcx, 8
+    cmp          r11, rcx
+    jne          .L4
+    mov          r13, qword ptr [rsp + 8]
+.L5:
+    inc          r13
+.L6:
+    lea          r11, [rbx + rbp]
+    cmp          r11, r8
+    jae          .L9
+    lea          r11, [r12 + rbp]
+    cmp          r11, rax
+    jae          .L8
+    movss        xmm0, dword ptr [rsi + 4*r10]
+    mulss        xmm0, dword ptr [r15 + 4*rbp]
+    addss        xmm0, dword ptr [r9 + 4*rbp]
+    movss        dword ptr [r9 + 4*rbp], xmm0
+    inc          rbp
+    cmp          rdi, rbp
+    jne          .L6
+    add          rbx, rdi
+    mov          r10, qword ptr [rsp + 80]
+    sub          r10, rdi
+    lea          rcx, [4*rdi]
+    add          rdx, rcx
+    add          r15, rcx
+    cmp          r13, rdi
+    jne          .L2
+    add          r12, rdi
+    mov          rdx, qword ptr [rsp + 48]
+    sub          rdx, rdi
+    lea          rcx, [4*rdi]
+    add          r14, rcx
+    add          r9, rcx
+    mov          r10, qword ptr [rsp + 40]
+    cmp          r10, rdi
+    jne          .L1
+.L7:
+    add          rsp, 88
+    pop          rbx
+    pop          r12
+    pop          r13
+    pop          r14
+    pop          r15
+    pop          rbp
+    ret
+.L8:
+    lea          rdx, [rip + .Ldata6]
+    mov          rdi, r11
+    mov          rsi, rax
+    call         qword ptr [rip + core::panicking::panic_bounds_check]
+.L9:
+    lea          rdx, [rip + .Ldata5]
+    mov          rdi, r11
+    mov          rsi, r8
+    call         qword ptr [rip + core::panicking::panic_bounds_check]
+.L10:
+    lea          rdx, [rip + .Ldata4]
+    mov          rdi, r10
+    mov          rsi, qword ptr [rsp + 24]
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

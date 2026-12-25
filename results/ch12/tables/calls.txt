@@ -1,0 +1,7 @@
+cycles per element, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+how f is passed       EPYC, n = 16  1024  Neoverse, n = 16  1024
+generic                       0.94  0.27              0.74  0.33
+dyn for each element          5.51  5.04              3.43  2.23
+dyn for the slice             0.94  0.28              0.75  0.33

@@ -1,0 +1,15 @@
+.L1:
+    vfmadd231ps  ymm12, ymm13, ymm1
+    vfmadd231ps  ymm11, ymm13, ymm1
+    vfmadd231ps  ymm10, ymm13, ymm1
+    vfmadd231ps  ymm9, ymm13, ymm1
+    vfmadd231ps  ymm8, ymm13, ymm1
+    vfmadd231ps  ymm7, ymm13, ymm1
+    vfmadd231ps  ymm6, ymm13, ymm1
+    vfmadd231ps  ymm5, ymm13, ymm1
+    vfmadd231ps  ymm4, ymm13, ymm1
+    vfmadd231ps  ymm3, ymm13, ymm1
+    vfmadd231ps  ymm2, ymm13, ymm1
+    vfmadd231ps  ymm0, ymm13, ymm1
+    dec          rsi
+    jne          .L1

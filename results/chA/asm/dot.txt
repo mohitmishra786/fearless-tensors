@@ -1,0 +1,18 @@
+    loop
+    local.get    9
+    local.get    3
+    v128.load    16:p2align=2
+    local.get    1
+    v128.load    16:p2align=2
+    f32x4.mul
+    f32x4.add
+    local.get    3
+    i32.const    48
+    i32.add
+    v128.load    0:p2align=2
+    local.get    1
+    i32.const    48
+    i32.add
+    v128.load    0:p2align=2
+    f32x4.mul
+    f32x4.add

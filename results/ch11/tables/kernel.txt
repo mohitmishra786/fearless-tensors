@@ -1,0 +1,6 @@
+cycles for one round of the tile 8 x 12, Neoverse-N2 and Apple M1
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+rounds  Neoverse, safe  by lane  M1, safe  by lane
+256              13.08    12.09      6.16     6.09
+512              13.05    12.04      6.33     6.03

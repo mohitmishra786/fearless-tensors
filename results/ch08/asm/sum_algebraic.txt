@@ -1,0 +1,42 @@
+sum_algebraic:
+    test         rsi, rsi
+    je           .L1
+    cmp          rsi, 8
+    jae          .L2
+    xorps        xmm0, xmm0
+    xor          eax, eax
+    jmp          .L4
+.L1:
+    xorps        xmm0, xmm0
+    ret
+.L2:
+    movabs       rax, 2305843009213693944
+    and          rax, rsi
+    lea          rcx, [4*rsi]
+    and          rcx, -32
+    xorps        xmm0, xmm0
+    xor          edx, edx
+    xorps        xmm1, xmm1
+.L3:
+    movups       xmm2, xmmword ptr [rdi + rdx]
+    addps        xmm1, xmm2
+    movups       xmm2, xmmword ptr [rdi + rdx + 16]
+    addps        xmm0, xmm2
+    add          rdx, 32
+    cmp          rcx, rdx
+    jne          .L3
+    addps        xmm0, xmm1
+    movaps       xmm1, xmm0
+    unpckhpd     xmm1, xmm0
+    addps        xmm1, xmm0
+    movaps       xmm0, xmm1
+    shufps       xmm0, xmm1, 85
+    addss        xmm0, xmm1
+    jmp          .L5
+.L4:
+    addss        xmm0, dword ptr [rdi + 4*rax]
+    inc          rax
+.L5:
+    cmp          rsi, rax
+    jne          .L4
+    ret

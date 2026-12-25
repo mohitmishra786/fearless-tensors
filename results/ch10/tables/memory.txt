@@ -1,0 +1,10 @@
+GB per second that a dot product reads
+EPYC: AMD EPYC 7763, 2 cores, 4 threads
+Neoverse: Neoverse-N2, 4 cores, 4 threads
+rustc 1.100.1, target-cpu generic, profile release
+
+threads  EPYC, L1  memory  Neoverse, L1  memory
+1             122      30           117      23
+2             242      42           232      47
+3             188      40           347      72
+4             250      43           459      99

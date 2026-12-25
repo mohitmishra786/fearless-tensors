@@ -1,0 +1,12 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+cycles per element  AMD EPYC 7763  128 MiB  Neoverse-N2  128 MiB
+plain                       2.914    3.111        1.995    2.106
+mul_add                     8.844    8.754        2.002    2.223
+eight sums                  0.382    1.127        0.325    1.207
+algebraic                   0.378    1.126        0.229    1.193
+plain, AVX2                 2.968    3.106        1.991    2.159
+mul_add, AVX2               3.846    4.085        1.999    2.225
+algebraic, AVX2             0.187    0.993        0.228    1.228
+arrays, AVX2                0.170    1.018        0.232    1.204
+intrinsics, AVX2            0.169    1.057        0.231    1.234

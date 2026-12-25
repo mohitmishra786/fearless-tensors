@@ -1,0 +1,37 @@
+# What tools/capture.py stores under results/ch09.
+[[asm]]
+name = "written"
+function = "w6x2_avx2"
+
+[[asm]]
+name = "written-arm"
+function = "w8x3"
+arch = "aarch64"
+
+[[compile_fail]]
+name = "product"
+lines = 7
+
+[[asm]]
+name = "w4x2-arm"
+function = "w4x2"
+arch = "aarch64"
+
+[[asm]]
+name = "w8x2-spill"
+function = "w8x2_avx2"
+
+[[asm]]
+name = "w4x3-spill"
+function = "w4x3_avx2"
+from = '^\.L1:'
+lines = 21
+
+[[run]]
+bin = "wrong_width"
+
+[[asm]]
+name = "written-loop"
+function = "w6x2_avx2"
+from = '^\.L1:'
+until = '^    jmp'

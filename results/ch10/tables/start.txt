@@ -1,0 +1,10 @@
+microseconds for a job that does nothing
+EPYC: AMD EPYC 7763, 2 cores, 4 threads
+Neoverse: Neoverse-N2, 4 cores, 4 threads
+rustc 1.100.1, target-cpu generic, profile release
+
+threads         EPYC, 2     3     4  Neoverse, 2     3     4
+thread::scope      42.5  74.7  92.7         32.7  45.9  58.7
+pool, sleeping     15.6  22.8  24.6         13.7  16.1  18.8
+pool, looking       0.4   0.6   1.7          0.6   1.0   1.3
+rayon               7.9  10.6  17.6          7.2   8.0   8.0

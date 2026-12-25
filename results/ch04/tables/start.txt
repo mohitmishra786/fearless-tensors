@@ -1,0 +1,5 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+matmul 64        time  flops/cycle  peak  fraction
+AMD EPYC 7763  237 us         0.68    32       2 %
+Neoverse-N2    243 us         0.63    16       4 %

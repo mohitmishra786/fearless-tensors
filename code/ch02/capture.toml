@@ -1,0 +1,80 @@
+# What tools/capture.py stores under results/ch02.
+[[run]]
+name = "rows"
+bin = "two_rows"
+
+[[run]]
+bin = "cells"
+
+[[run]]
+bin = "overlap"
+
+[[run]]
+bin = "same_element"
+
+[[run]]
+name = "same_element-debug"
+bin = "same_element"
+profile = "dev"
+
+[[run]]
+bin = "columns"
+
+[[run]]
+bin = "zero_stride"
+
+[[run]]
+bin = "threads"
+
+[[miri]]
+name = "overlap-miri"
+bin = "overlap"
+until = "note: stack backtrace"
+drop = "unsafe-code-guidelines"
+
+[[miri]]
+name = "overlap-tree"
+bin = "overlap"
+flags = "-Zmiri-tree-borrows"
+status = 0
+
+[[miri]]
+name = "same_element-miri"
+bin = "same_element"
+until = "note: stack backtrace"
+drop = "unsafe-code-guidelines"
+
+[[miri]]
+name = "same_element-tree"
+bin = "same_element"
+flags = "-Zmiri-tree-borrows"
+until = "note: stack backtrace"
+drop = "(unsafe-code-guidelines|tree-borrows.md)"
+
+[[asm]]
+name = "write_both"
+bin = "same_element"
+function = "write_both"
+
+[[compile_fail]]
+name = "two_columns"
+code = "E0499"
+
+[[compile_fail]]
+name = "cell_threads"
+code = "E0277"
+until = "^note: required because"
+
+[[compile_fail]]
+name = "raw_threads"
+code = "E0277"
+until = "^note: required because .x. is"
+
+[[compile_fail]]
+name = "variance"
+code = "E0597"
+
+[[miri]]
+name = "covariant-miri"
+bin = "covariant"
+lines = 1

@@ -1,0 +1,141 @@
+product_rows:
+    push         rbp
+    push         r15
+    push         r14
+    push         r13
+    push         r12
+    push         rbx
+    sub          rsp, 40
+    mov          qword ptr [rsp + 24], rcx
+    mov          qword ptr [rsp + 16], rdx
+    mov          qword ptr [rsp + 8], rsi
+    test         rdi, rdi
+    je           .L11
+    mov          rax, qword ptr [rsp + 8]
+    lea          r15, [rax + 12]
+    lea          r12, [4*rdi]
+    lea          r13, [r12 + 2*r12]
+    mov          rbp, rdi
+    shl          rbp, 4
+    xor          eax, eax
+    jmp          .L2
+.L1:
+    add          r15, r12
+    add          qword ptr [rsp + 8], r12
+    mov          rax, qword ptr [rsp + 32]
+    cmp          rax, rdi
+    je           .L11
+.L2:
+    mov          rsi, rax
+    imul         rsi, rdi
+    mov          rdx, qword ptr [rsp + 16]
+    sub          rdx, rsi
+    jb           .L13
+    cmp          rdi, rdx
+    ja           .L12
+    inc          rax
+    mov          qword ptr [rsp + 32], rax
+    mov          rbx, qword ptr [rsp + 24]
+    xor          r10d, r10d
+    jmp          .L4
+.L3:
+    inc          r10
+    movss        dword ptr [r9 + 4*r14], xmm0
+    add          rbx, 4
+    cmp          r10, rdi
+    je           .L1
+.L4:
+    lea          r14, [r10 + rsi]
+    cmp          r14, qword ptr [rsp + 96]
+    jae          .L14
+    movss        xmm0, dword ptr [r9 + 4*r14]
+    cmp          rdi, r8
+    ja           .L3
+    mov          rax, r8
+    or           rax, rdi
+    shr          rax, 32
+    je           .L5
+    mov          rax, r8
+    xor          edx, edx
+    div          rdi
+    jmp          .L6
+.L5:
+    mov          eax, r8d
+    xor          edx, edx
+    div          edi
+.L6:
+    cmp          rdi, rax
+    cmovb        rax, rdi
+    cmp          rax, 1
+    mov          rdx, rax
+    adc          rdx, 0
+    mov          r11d, edx
+    and          r11d, 3
+    cmp          rax, 4
+    jae          .L7
+    xor          eax, eax
+    jmp          .L9
+.L7:
+    movabs       rax, 2305843009213693948
+    and          rdx, rax
+    mov          rcx, rbx
+    xor          eax, eax
+.L8:
+    movss        xmm1, dword ptr [rcx]
+    mulss        xmm1, dword ptr [r15 + 4*rax - 12]
+    addss        xmm0, xmm1
+    movss        xmm1, dword ptr [rcx + 4*rdi]
+    mulss        xmm1, dword ptr [r15 + 4*rax - 8]
+    addss        xmm1, xmm0
+    movss        xmm2, dword ptr [rcx + 8*rdi]
+    mulss        xmm2, dword ptr [r15 + 4*rax - 4]
+    addss        xmm2, xmm1
+    movss        xmm0, dword ptr [rcx + r13]
+    mulss        xmm0, dword ptr [r15 + 4*rax]
+    add          rax, 4
+    addss        xmm0, xmm2
+    add          rcx, rbp
+    cmp          rdx, rax
+    jne          .L8
+    test         r11, r11
+    je           .L3
+.L9:
+    mov          rcx, qword ptr [rsp + 8]
+    lea          rcx, [rcx + 4*rax]
+    imul         rax, r12
+    add          rax, rbx
+    xor          edx, edx
+.L10:
+    movss        xmm1, dword ptr [rax]
+    mulss        xmm1, dword ptr [rcx + 4*rdx]
+    addss        xmm0, xmm1
+    inc          rdx
+    add          rax, r12
+    cmp          r11, rdx
+    jne          .L10
+    jmp          .L3
+.L11:
+    add          rsp, 40
+    pop          rbx
+    pop          r12
+    pop          r13
+    pop          r14
+    pop          r15
+    pop          rbp
+    ret
+.L12:
+    lea          rcx, [rip + .Ldata22]
+    mov          rsi, rdi
+    xor          edi, edi
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L13:
+    lea          rcx, [rip + .Ldata23]
+    mov          rdi, rsi
+    mov          rdx, qword ptr [rsp + 16]
+    mov          rsi, rdx
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L14:
+    lea          rdx, [rip + .Ldata21]
+    mov          rdi, r14
+    mov          rsi, qword ptr [rsp + 96]
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

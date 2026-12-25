@@ -1,0 +1,22 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# rustc: 1.100.1
+# target-cpu: generic
+# profile: release
+# commit: 0693c48d4edeeb4e9e7b46681426fd1ac2de11be
+# date: 2026-12-25
+way,n,median_ns,low_ns,high_ns
+nothing,0,1.019,0.965,1.083
+Rust,4,185.954,179.464,203.593
+C,4,225.098,215.372,230.021
+Rust,16,721.352,709.961,743.000
+C,16,747.967,734.699,790.689
+Rust,64,11455.750,11027.344,11753.906
+C,64,11519.531,11161.469,12114.594
+Rust,256,442458.000,426875.000,456042.000
+C,256,425500.000,425291.000,429583.000

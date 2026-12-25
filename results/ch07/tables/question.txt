@@ -1,0 +1,8 @@
+matmul_rows, AMD EPYC 7763
+rustc 1.100.1, target-cpu x86-64-v3, profile release, one thread
+
+n     size of b  cycles per step
+256     256 KiB            0.186
+1024      4 MiB            0.201
+2048     16 MiB            0.210
+3088     36 MiB            0.470

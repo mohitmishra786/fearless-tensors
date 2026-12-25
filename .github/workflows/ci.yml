@@ -1,0 +1,263 @@
+# Everything about the code, on every machine. The job "gate" passes only
+# when all others did. A job that was skipped or cancelled counts as failed.
+name: ci
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  CARGO_TERM_COLOR: never
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo doc -p tensor -p fearless --no-deps --locked
+        env: { RUSTDOCFLAGS: -D warnings }
+      - run: python3 tools/unsafe_list.py --check
+  chapters:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+        profile: [dev, release]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with: { key: "${{ matrix.profile }}" }
+      - uses: ./.github/actions/model
+      - run: cargo test --workspace --locked --profile ${{ matrix.profile }}
+  # The parts of crates/compare that need more than Cargo.
+  other-libraries:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libopenblas-dev
+          sh tools/fetch-c-library.sh
+      - run: cargo test -p compare --features openblas,c --locked
+      - run: >-
+          cargo clippy -p compare --features openblas,c --all-targets --locked
+          -- -D warnings
+  licences:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sh tools/fetch-deny.sh "$RUNNER_TEMP/bin"
+      - run: >-
+          "$RUNNER_TEMP/bin/cargo-deny" --all-features --locked
+          check licenses bans sources
+  library:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test -p tensor -p fearless --locked
+      - run: cargo test -p tensor -p fearless --locked --release
+      - name: As another program would use it, without the tools for tests
+        run: cargo check -p tensor -p fearless --lib --locked
+  exercises:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: python3 tools/check_exercises.py
+  output:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: ./.github/actions/model
+      - run: rustup target add aarch64-unknown-linux-gnu x86_64-unknown-linux-gnu
+      - name: The output printed in the book is what the programs print
+        run: python3 tools/capture.py --check $(sh tools/changed_chapters.sh all)
+  nightly-output:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: ./.github/actions/model
+      - run: |
+          rustup toolchain install "$(cat tools/nightly.txt)" --profile minimal \
+            -c miri -c rust-src
+      - name: The reports of Miri and the sanitizers in the book
+        run: |
+          python3 tools/capture.py --check --kind nightly \
+            $(sh tools/changed_chapters.sh all)
+  miri:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: |
+          rustup toolchain install "$(cat tools/nightly.txt)" --profile minimal \
+            -c miri -c rust-src
+      - run: cargo +"$(cat tools/nightly.txt)" miri test -p tensor
+      - run: cargo +"$(cat tools/nightly.txt)" miri test -p fearless
+      # Without this, matrixmultiply starts threads that never end.
+      - run: cargo +"$(cat tools/nightly.txt)" miri test -p compare
+        env:
+          MIRIFLAGS: -Zmiri-env-set=MATMUL_NUM_THREADS=1
+      - name: Again with the kernels for AVX2
+        env:
+          RUSTFLAGS: -Ctarget-feature=+avx2,+fma
+        run: |
+          cargo +"$(cat tools/nightly.txt)" miri test -p tensor --test dot
+          cargo +"$(cat tools/nightly.txt)" miri test -p ch08 --test sums
+  # A processor with 32 bits and no threads, and then a real browser
+  wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: ./.github/actions/model
+      - run: rustup target add wasm32-wasip1
+      - name: The tests of the library in WebAssembly
+        env:
+          CARGO_TARGET_WASM32_WASIP1_RUNNER: node ${{ github.workspace }}/tools/wasi.mjs
+        run: |
+          # This target has no threads, and it cannot catch a panic. Four
+          # tests are about that. All others run, once with a check of every
+          # overflow and once with vectors.
+          for flags in -Coverflow-checks=on -Ctarget-feature=+simd128; do
+            RUSTFLAGS=$flags cargo test --release -p tensor --tests \
+              --no-fail-fast --target wasm32-wasip1 -- \
+              --skip panics_come_back --skip two_callers \
+              --skip halves_go_to_two_threads \
+              --skip a_failure_says_how_to_repeat_it
+          done
+      - name: The page in Chrome
+        run: python3 code/chA/browser.py
+  # AVX-512, AMX and SVE on processors that a runner may not have
+  emulated:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: |
+          rustup toolchain install "$(cat tools/nightly.txt)" --profile minimal \
+            -c clippy -c rustfmt
+          sh tools/fetch-emulators.sh
+      - run: sh code/chB/emulated.sh
+      - name: Format and warnings of the package with nightly Rust
+        working-directory: code/chB/nightly
+        run: |
+          cargo +"$(cat ../../../tools/nightly.txt)" fmt --check
+          cargo +"$(cat ../../../tools/nightly.txt)" clippy --locked \
+            --all-targets -- -D warnings
+  sanitizer:
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [address, thread]
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: |
+          rustup toolchain install "$(cat tools/nightly.txt)" --profile minimal \
+            -c rust-src
+      - run: |
+          cargo +"$(cat tools/nightly.txt)" test -p tensor -p fearless -Zbuild-std \
+            --tests --target "$(uname -m)-unknown-linux-gnu"
+        # On Arm the runtime of a sanitizer calls the outlined atomics of
+        # compiler-builtins while it starts. -Zbuild-std instruments them,
+        # so they would need the runtime that is not ready yet, and crash.
+        env:
+          # A test asks for too much memory and expects a null pointer, like
+          # from any allocator. By default the sanitizers stop the program.
+          ASAN_OPTIONS: allocator_may_return_null=1
+          TSAN_OPTIONS: allocator_may_return_null=1
+          RUSTFLAGS: >-
+            -Zsanitizer=${{ matrix.name }}
+            ${{ matrix.os == 'ubuntu-24.04-arm' && '-Ctarget-feature=-outline-atomics' || '' }}
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          rustup toolchain install "$(cat tools/nightly.txt)" --profile minimal
+          sh tools/fetch-fuzz.sh "$RUNNER_TEMP/bin"
+      - name: Two minutes with files that nobody thought of
+        run: |
+          RUSTUP_TOOLCHAIN=$(cat tools/nightly.txt)
+          export RUSTUP_TOOLCHAIN
+          mkdir -p fuzz/corpus/files
+          # The downloaded program would build for its own target, with musl.
+          "$RUNNER_TEMP/bin/cargo-fuzz" run --target x86_64-unknown-linux-gnu \
+            files fuzz/corpus/files fuzz/seeds \
+            -- -max_total_time=120 -max_len=4096 -print_final_stats=1
+  # What a reader does first: one command for each chapter, and nothing
+  # from a cache. The last one downloads the model and writes a story.
+  commands:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          for n in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16; do
+            echo "make ch$n"
+            make "ch$n"
+          done
+          make ch17 | tee "$RUNNER_TEMP/story.txt"
+          grep "The little robot was very excited" "$RUNNER_TEMP/story.txt"
+  gate:
+    if: always()
+    needs:
+      [lint, chapters, other-libraries, licences, library, exercises,
+       output, nightly-output, miri, wasm, emulated, sanitizer, fuzz, commands]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do test "$r" = success; done

@@ -1,0 +1,6 @@
+         1  next one is 1.1920929e-7 away
+       1.9  next one is 1.1920929e-7 away
+         2  next one is 2.3841858e-7 away
+      1000  next one is 6.1035156e-5 away
+  16777216  next one is 2e0 away
+16777216 + 1 = 16777216

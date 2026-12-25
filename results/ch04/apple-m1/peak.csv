@@ -1,0 +1,22 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# rustc: 1.100.1
+# target-cpu: native
+# profile: release
+# commit: bb116a2efddbe01e287eea91cc74d1eb07bf5c8b
+# date: 2026-12-25
+loop,floats,ghz,median_ns,low_ns,high_ns
+one sum,4,2.480,14502.562,13890.625,16588.562
+12 sums,96,2.480,20125.000,20114.500,20291.500
+from arrays,96,2.480,152166.500,152062.500,153333.000
+one sum,4,2.959,16187.500,13898.438,19351.562
+12 sums,96,2.959,51307.250,20322.875,58270.750
+from arrays,96,2.959,167416.500,161354.000,174979.000
+one sum,4,2.565,14645.812,13911.438,19382.812
+12 sums,96,2.565,21072.938,20419.250,24226.562
+from arrays,96,2.565,152396.000,152125.000,154271.000

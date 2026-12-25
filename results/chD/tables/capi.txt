@@ -1,0 +1,34 @@
+capi/lib.rs
+
+numbers: unsafe fn, block
+  needs   If `start` is not null, `count` values are there, and nobody
+          writes to them during `'a`.
+  needs   the pointer is not null, it is aligned, and the length fits
+          into the address space. The caller promises the rest.
+  who     the program in C, by the text of the header
+  gain    C and Python can call the library (chapter 17)
+fl_matmul: unsafe fn, 2 blocks
+  needs   `a` has `m * k` numbers, `b` has `k * n` and `to` has `m * n`,
+          and all of them were written before. During the call nobody
+          else uses them.
+  needs   the caller promises these sizes.
+  needs   `check` and `apart` have seen the pointer, and the caller
+          promises the rest.
+fl_model_new: unsafe fn, block
+  needs   Both buffers have the sizes that are given. Nobody writes to
+          them during the call.
+  needs   the caller promises these sizes.
+fl_model_free: unsafe fn, block
+  needs   `model` is from `fl_model_new`. It was not given back before,
+          and nobody uses it any more.
+  needs   `Box::into_raw` has made it, and the caller gives it back
+          once.
+fl_write: unsafe fn, block
+  needs   `model` is from `fl_model_new` and was not given back.
+          `prompt` is a text that ends with a zero byte.
+  needs   the caller promises both, and null is an error.
+fl_text_free: unsafe fn, block
+  needs   `text` is from `fl_write`. It was not given back before, and
+          it has the same length as then.
+  needs   `CString::into_raw` has made it, and the caller gives it back
+          once.

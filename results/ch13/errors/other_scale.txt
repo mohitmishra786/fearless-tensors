@@ -1,0 +1,9 @@
+error[E0451]: fields `numbers` and `scale` of struct `QuantRow` are
+    private
+ --> code/ch13/compile_fail/other_scale.rs:7:29
+  |
+7 |     let louder = QuantRow { scale: 0.02, ..row };
+  |                             ^^^^^^^^^^^    ^^^ field `numbers` is
+  |                                     private
+  |                             |
+  |                             private field

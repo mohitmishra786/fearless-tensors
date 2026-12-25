@@ -1,0 +1,5 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+cycles per element  AMD EPYC 7763  Neoverse-N2
+sum of f32                  2.922        1.986
+sum of u32                  0.264        0.145

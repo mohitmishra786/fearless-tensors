@@ -1,0 +1,8 @@
+error: Undefined Behavior: reading memory at alloc1[0xc..0x10], but
+    memory is uninitialized at [0xc..0x10], and this operation requires
+    initialized memory
+  --> code/ch07/src/bin/unwritten.rs:26:9
+   |
+26 |         sum += x;
+   |         ^^^^^^^^ Undefined Behavior occurred here
+   |

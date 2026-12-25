@@ -1,0 +1,13 @@
+# The model of chapter 16, from the cache or from the place where it was
+# published. The script compares every file with a hash.
+name: model
+description: Put the model of chapter 16 into models/
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: models
+        key: models-${{ hashFiles('tools/fetch-model.sh') }}
+    - run: sh tools/fetch-model.sh
+      shell: bash

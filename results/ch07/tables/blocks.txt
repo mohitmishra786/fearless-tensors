@@ -1,0 +1,11 @@
+n = 1040, AMD EPYC 7763 (x86-64-v3) and Neoverse-N2
+rustc 1.100.1, profile release, one thread, cycles per step
+
+size  depth, EPYC  Neoverse  rows, EPYC  Neoverse
+8           0.682     0.601       0.138     0.318
+32          0.266     0.383       0.134     0.316
+64          0.190     0.345       0.133     0.317
+128         0.153     0.326       0.132     0.316
+256         0.136     0.315       0.133     0.317
+512         0.127     0.311       0.134     0.320
+1024        0.123     0.310       0.134     0.321

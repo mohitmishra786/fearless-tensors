@@ -1,0 +1,57 @@
+# What tools/capture.py stores under results/ch03.
+[[run]]
+bin = "seventh"
+
+[[run]]
+bin = "gaps"
+
+[[run]]
+bin = "bound"
+
+[[run]]
+bin = "shrinking"
+
+[[run]]
+bin = "nan"
+
+[[tsan]]
+name = "past_end-tsan"
+bin = "planted"
+args = ["2"]
+env = { RUSTFLAGS = "-Zsanitizer=thread -Cdebug-assertions=off" }
+from = "WARNING"
+lines = 1
+replace = [[" \\(pid=\\d+\\)", ""]]
+
+[[script]]
+name = "planted"
+
+[[asan]]
+name = "past_end-asan"
+bin = "planted"
+args = ["2"]
+env = { RUSTFLAGS = "-Zsanitizer=address -Cdebug-assertions=off" }
+from = "ERROR: AddressSanitizer"
+until = "SUMMARY|Shadow bytes"
+drop = "^ +#([1-9]|[0-9]{2}) "
+
+[[miri]]
+name = "past_row-miri"
+bin = "planted"
+args = ["3"]
+until = "note: stack backtrace"
+drop = "unsafe-code-guidelines"
+
+[[miri]]
+name = "never_written-miri"
+bin = "planted"
+args = ["5"]
+until = "note: stack backtrace"
+drop = "behavior-considered-undefined"
+
+[[tsan]]
+name = "race-tsan"
+bin = "planted"
+args = ["8"]
+from = "SUMMARY"
+lines = 1

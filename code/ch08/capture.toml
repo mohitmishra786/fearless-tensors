@@ -1,0 +1,97 @@
+# What tools/capture.py stores under results/ch08.
+[[run]]
+bin = "order"
+
+# With 4 lanes the compiler makes other sums, so Arm64 prints another number.
+[[run]]
+bin = "kahan"
+host = "x86_64"
+
+[[miri]]
+bin = "twice"
+status = 0
+
+[[compile_fail]]
+name = "no_feature"
+code = "E0133"
+host = "x86_64"
+
+[[compile_fail]]
+name = "load"
+code = "E0133"
+host = "x86_64"
+
+[[asm]]
+name = "sum_loop"
+function = "sum_loop"
+
+[[asm]]
+name = "sum_whole"
+function = "sum_whole"
+
+[[asm]]
+name = "sum_lanes"
+function = "sum_lanes"
+
+[[asm]]
+name = "sum_algebraic"
+function = "sum_algebraic"
+
+[[asm]]
+name = "dot"
+function = "dot"
+
+[[asm]]
+name = "dot_mul_add"
+function = "dot_mul_add"
+
+[[asm]]
+name = "dot_algebraic"
+function = "dot_algebraic"
+
+[[asm]]
+name = "plain_avx2"
+function = "plain_avx2"
+
+[[asm]]
+name = "mul_add_avx2"
+function = "mul_add_avx2"
+
+[[asm]]
+name = "algebraic_avx2"
+function = "algebraic_avx2"
+
+[[asm]]
+name = "dot_avx2"
+function = "dot_avx2"
+package = "tensor"
+
+[[asm]]
+name = "library-arm"
+function = "dot"
+package = "tensor"
+arch = "aarch64"
+
+[[asm]]
+name = "dot_avx2-loop"
+function = "dot_avx2"
+package = "tensor"
+from = '^\.L1:'
+until = '^    vaddps'
+
+[[asm]]
+name = "sum_loop-loop"
+function = "sum_loop"
+from = '^\.L6:'
+until = '^    jmp'
+
+[[asm]]
+name = "dot_mul_add-loop"
+function = "dot_mul_add"
+from = '^\.L5:'
+until = '^\.L6:'
+
+[[asm]]
+name = "sum_algebraic-arm"
+function = "sum_algebraic"
+arch = "aarch64"

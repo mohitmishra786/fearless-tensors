@@ -1,0 +1,64 @@
+axpy_index:
+    push         rax
+    test         rdi, rdi
+    je           .L4
+    lea          r9, [rdi - 1]
+    cmp          r8, rdx
+    mov          rax, rdx
+    cmovb        rax, r8
+    cmp          rax, r9
+    cmovae       rax, r9
+    cmp          rax, 7
+    ja           .L1
+    xor          eax, eax
+    jmp          .L3
+.L1:
+    inc          rax
+    mov          r9d, eax
+    and          r9d, 7
+    mov          r10d, 8
+    cmovne       r10, r9
+    sub          rax, r10
+    movaps       xmm1, xmm0
+    shufps       xmm1, xmm0, 0
+    xor          r9d, r9d
+.L2:
+    movups       xmm2, xmmword ptr [rsi + 4*r9]
+    movups       xmm3, xmmword ptr [rsi + 4*r9 + 16]
+    mulps        xmm2, xmm1
+    mulps        xmm3, xmm1
+    movups       xmm4, xmmword ptr [rcx + 4*r9]
+    addps        xmm4, xmm2
+    movups       xmm2, xmmword ptr [rcx + 4*r9 + 16]
+    addps        xmm2, xmm3
+    movups       xmmword ptr [rcx + 4*r9], xmm4
+    movups       xmmword ptr [rcx + 4*r9 + 16], xmm2
+    add          r9, 8
+    cmp          rax, r9
+    jne          .L2
+.L3:
+    cmp          rdx, rax
+    je           .L5
+    cmp          r8, rax
+    je           .L6
+    movss        xmm1, dword ptr [rsi + 4*rax]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rcx + 4*rax]
+    movss        dword ptr [rcx + 4*rax], xmm1
+    inc          rax
+    cmp          rdi, rax
+    jne          .L3
+.L4:
+    pop          rax
+    ret
+.L5:
+    lea          rax, [rip + .Ldata3]
+    mov          rdi, rdx
+    mov          rsi, rdx
+    mov          rdx, rax
+    call         qword ptr [rip + core::panicking::panic_bounds_check]
+.L6:
+    lea          rdx, [rip + .Ldata4]
+    mov          rdi, r8
+    mov          rsi, r8
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

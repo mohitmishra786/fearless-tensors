@@ -1,0 +1,31 @@
+# What tools/capture.py stores under results/ch10.
+[[run]]
+bin = "who"
+
+[[run]]
+bin = "held"
+
+[[run]]
+bin = "panics"
+
+[[compile_fail]]
+name = "two_writers"
+code = "E0499"
+until = "^note: "
+
+[[compile_fail]]
+name = "outlives"
+code = "E0521"
+until = "^note: "
+
+[[miri]]
+name = "race"
+bin = "race"
+until = "this indicates a bug"
+
+[[miri]]
+name = "early"
+bin = "early"
+from = "error: "
+until = "retags occur"
+replace = [["/home/.*/library/", "library/"]]

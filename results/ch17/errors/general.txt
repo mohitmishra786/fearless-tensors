@@ -1,0 +1,8 @@
+error[E0277]: the trait bound `usize: From<i32>` is not satisfied
+ --> code/ch17/compile_fail/general.rs:8:10
+  |
+8 |     pool(4);
+  |     ---- ^ the trait `From<i32>` is not implemented for `usize`
+  |     |
+  |     required by a bound introduced by this call
+  |

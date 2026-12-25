@@ -1,0 +1,8 @@
+cycles per step
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+n     AMD EPYC 7763  rows  of peak  Neoverse-N2  rows  of peak
+16             3.59  0.81      8 %         4.14  0.76     16 %
+64             3.12  0.41     15 %         3.66  0.43     29 %
+256            4.58  0.33     19 %         4.48  0.38     33 %
+1024          11.95  0.34     18 %         4.81  0.38     33 %

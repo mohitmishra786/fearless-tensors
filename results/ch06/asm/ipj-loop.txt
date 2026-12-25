@@ -1,0 +1,14 @@
+.L4:
+    movups       xmm1, xmmword ptr [rdx + 4*rcx - 16]
+    movups       xmm2, xmmword ptr [rdx + 4*rcx]
+    mulps        xmm1, xmm0
+    mulps        xmm2, xmm0
+    movups       xmm3, xmmword ptr [r14 + 4*rcx - 16]
+    addps        xmm3, xmm1
+    movups       xmm1, xmmword ptr [r14 + 4*rcx]
+    addps        xmm1, xmm2
+    movups       xmmword ptr [r14 + 4*rcx - 16], xmm3
+    movups       xmmword ptr [r14 + 4*rcx], xmm1
+    add          rcx, 8
+    cmp          r11, rcx
+    jne          .L4

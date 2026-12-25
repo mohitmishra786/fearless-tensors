@@ -1,0 +1,17 @@
+# cpu: AMD EPYC 7763 64-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 524288 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# rustc: 1.100.1
+# target-cpu: generic
+# profile: release
+# commit: bec49fb9c89004670a4a9c06b5151a600d1109e8
+# date: 2026-12-25
+version,m,n,tiles,ghz,median_ns,low_ns,high_ns
+view,96,64,64,3.2519,2691.891,2682.742,2744.180
+slices,96,64,64,3.2517,1281.961,1281.414,1309.633
+view,126,1040,1365,3.2457,59774.000,59483.250,61710.250
+slices,126,1040,1365,3.2456,28271.500,28206.375,29234.625

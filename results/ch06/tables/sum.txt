@@ -1,0 +1,7 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+cycles per step  AMD EPYC 7763  with sum  Neoverse-N2  with sum
+n = 32                    6.65      2.59         4.79      2.27
+n = 256                  11.41      4.62         6.94      2.90
+n = 272                  11.25      2.99         6.77      2.35
+n = 1024                 25.24     13.56         7.50      4.42

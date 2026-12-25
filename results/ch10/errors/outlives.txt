@@ -1,0 +1,13 @@
+error[E0521]: borrowed data escapes outside of function
+ --> code/ch10/compile_fail/outlives.rs:7:17
+  |
+6 | fn clear(row: &mut [f32]) {
+  |          ---  - let's call the lifetime of this reference `'1`
+  |          |
+  |          `row` is only valid in the function body
+7 |     let other = thread::spawn(|| row.fill(0.0));
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |                 |
+  |                 `row` escapes the function body here
+  |                 argument requires that `'1` must outlive `'static`
+  |

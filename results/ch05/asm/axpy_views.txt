@@ -1,0 +1,76 @@
+axpy_views:
+    push         r15
+    push         r14
+    push         rbx
+    sub          rsp, 16
+    test         rdi, rdi
+    je           .L2
+    cmp          qword ptr [rsi + 80], 1
+    jne          .L3
+    mov          rcx, rdi
+    mov          r8, qword ptr [rsi + 16]
+    mov          rdi, qword ptr [rsi + 88]
+    mov          rax, qword ptr [rsi + 8]
+    cmp          qword ptr [rdx + 72], 1
+    jne          .L4
+    mov          r9, qword ptr [rdx + 80]
+    shl          r9, 2
+    add          r9, qword ptr [rdx]
+    mov          r10, qword ptr [rsi + 48]
+    mov          r11, qword ptr [rsi]
+    mov          rbx, qword ptr [rdx + 8]
+    mov          r14, qword ptr [rdx + 40]
+    shl          r14, 2
+    xor          r15d, r15d
+.L1:
+    mov          qword ptr [rsp + 8], r15
+    cmp          r8, r15
+    je           .L5
+    cmp          rdi, rax
+    jae          .L8
+    movss        xmm1, dword ptr [r11 + 4*rdi]
+    mov          qword ptr [rsp + 8], r15
+    cmp          rbx, r15
+    je           .L7
+    inc          r15
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [r9]
+    movss        dword ptr [r9], xmm1
+    add          r9, r14
+    add          rdi, r10
+    cmp          rcx, r15
+    jne          .L1
+.L2:
+    add          rsp, 16
+    pop          rbx
+    pop          r14
+    pop          r15
+    ret
+.L3:
+    mov          qword ptr [rsp + 8], 0
+    jmp          .L5
+.L4:
+    mov          qword ptr [rsp + 8], 0
+    test         r8, r8
+    jne          .L6
+.L5:
+    add          rsi, 16
+    lea          rcx, [rip + .Ldata7]
+    lea          rdi, [rsp + 8]
+    mov          rdx, rsi
+    mov          esi, 1
+    call         qword ptr [rip + tensor::layout::outside]
+.L6:
+    cmp          rdi, rax
+    jae          .L8
+    mov          qword ptr [rsp + 8], 0
+.L7:
+    add          rdx, 8
+    lea          rcx, [rip + .Ldata8]
+    lea          rdi, [rsp + 8]
+    mov          esi, 1
+    call         qword ptr [rip + tensor::layout::outside]
+.L8:
+    lea          rdx, [rip + .Ldata7]
+    mov          rsi, rax
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

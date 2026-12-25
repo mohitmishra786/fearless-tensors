@@ -1,0 +1,15 @@
+name          what it does                                chapter
+movss         load or store one float                           5
+movups        load or store 4 floats                            5
+vmovups       load or store 4, 8 or 16 floats                   7
+addss         add one float                                     5
+mulss         multiply one float                                5
+addps         add 4 floats                                      5
+mulps         multiply 4 floats                                 5
+vaddps        add 4, 8 or 16 floats                             7
+vfmadd231ps   multiply and add, one rounding                    4
+vbroadcastss  one float into every lane                         7
+shufps        choose lanes of two registers                     5
+vmaskmovps    load or store the lanes of a mask                12
+vzeroupper    clear the upper halves of the registers           7
+paddd         add 4 integers of 32 bits                         8

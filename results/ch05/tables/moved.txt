@@ -1,0 +1,6 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+cycles per element  AMD EPYC 7763  without  Neoverse-N2  without
+smooth                       0.51     0.52         0.44     0.45
+row                          0.30     0.28         0.36     0.35
+sum                          2.83     2.82         1.93     1.94

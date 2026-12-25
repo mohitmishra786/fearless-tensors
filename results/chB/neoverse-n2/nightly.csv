@@ -1,0 +1,33 @@
+# cpu: Neoverse-N2
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 65536 bytes
+# L2: 1048576 bytes
+# L3: 134217728 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, aarch64
+# target-cpu: generic
+# profile: release
+# commit: 01e9e19b7d9155fdc649f23fb3da19684e158469
+# date: 2026-12-25
+# rustc: nightly-2026-12-20
+# sve:  128 bits: 1.6439342
+what,version,n,ghz,median_ns,low_ns,high_ns
+dot,library,3072,3.3958,223.725,223.562,223.866
+dot,portable,3072,3.3958,217.373,213.843,222.045
+dot,sve,3072,3.3958,456.387,456.279,457.592
+rest,library,1,3.3958,4.458,4.453,4.475
+rest,sve,1,3.3957,2.140,2.137,2.150
+rest,library,7,3.3958,4.859,4.850,4.872
+rest,sve,7,3.3958,2.582,2.570,2.586
+rest,library,15,3.3958,5.393,5.384,5.414
+rest,sve,15,3.3958,4.107,4.063,4.121
+rest,library,16,3.3957,5.040,5.013,5.061
+rest,sve,16,3.3959,4.113,4.073,4.148
+rest,library,17,3.3958,5.250,5.231,5.265
+rest,sve,17,3.3959,4.632,4.606,4.647
+rest,library,31,3.3958,6.694,6.678,6.729
+rest,sve,31,3.3958,6.474,6.422,6.508
+rest,library,33,3.3958,7.024,6.965,7.070
+rest,sve,33,3.3958,7.085,7.042,7.098
+rest,library,63,3.3959,11.374,11.334,11.382
+rest,sve,63,3.3958,11.108,11.049,11.160

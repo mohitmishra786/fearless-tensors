@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "code/ch*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+bench = { path = "crates/bench" }
+tensor = { path = "crates/tensor", features = ["testing"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+# ANCHOR: profiles
+[profile.release]
+codegen-units = 1
+
+# For the comparison of build profiles in chapter 4.
+[profile.units16]
+inherits = "release"
+codegen-units = 16
+
+[profile.lto]
+inherits = "release"
+lto = "fat"
+# ANCHOR_END: profiles

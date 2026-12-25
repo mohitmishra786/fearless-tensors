@@ -1,0 +1,2 @@
+tolerance: accepted NaN
+bound:     None

@@ -1,0 +1,6 @@
+AMD EPYC 7763, median time in ns
+rustc 1.100.1, target-cpu generic, profiles release and lto
+
+case              n  release  lto
+count up      1,000      1.5  1.5
+count up  1,000,000      1.5  1.5

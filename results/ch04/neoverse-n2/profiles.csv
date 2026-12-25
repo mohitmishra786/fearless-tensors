@@ -1,0 +1,28 @@
+# cpu: Neoverse-N2
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 65536 bytes
+# L2: 1048576 bytes
+# L3: 134217728 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, aarch64
+# rustc: 1.100.1
+# target-cpu: several
+# profile: several
+# commit: bb116a2efddbe01e287eea91cc74d1eb07bf5c8b
+# date: 2026-12-25
+build,kernel,median_ns,low_ns,high_ns
+dev,sum of squares,6140.406,6133.906,6148.656
+dev,axpy,8359.250,8295.219,8392.500
+dev,matmul 64,45301936.000,45282959.000,45324432.000
+release,sum of squares,581.266,581.031,584.734
+release,axpy,100.968,100.850,101.268
+release,matmul 64,243398.000,243175.000,244710.000
+units16,sum of squares,592.797,592.797,595.609
+units16,axpy,102.343,102.257,102.936
+units16,matmul 64,246655.000,246335.000,248318.000
+lto,sum of squares,574.654,574.438,578.469
+lto,axpy,100.370,100.334,100.624
+lto,matmul 64,168036.500,167744.500,168868.500
+wide,sum of squares,518.186,510.982,518.279
+wide,axpy,101.089,101.030,101.346
+wide,matmul 64,245943.000,245703.000,247462.000

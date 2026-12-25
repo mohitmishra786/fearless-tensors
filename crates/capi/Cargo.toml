@@ -1,0 +1,20 @@
+[package]
+name = "fearless"
+description = "The C interface of the tensor library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tensor = { path = "../tensor" }
+
+[dev-dependencies]
+tensor.workspace = true
+
+[lints]
+workspace = true

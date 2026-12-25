@@ -1,0 +1,109 @@
+smooth_index:
+    push         r15
+    push         r14
+    push         rbx
+    lea          rax, [rsi - 1]
+    cmp          rax, 2
+    jb           .L4
+    cmp          rsi, 1
+    mov          rax, rsi
+    adc          rax, 0
+    mov          r9, rsi
+    sub          r9, 3
+    mov          r11d, 2
+    cmovae       r11, rsi
+    cmp          rcx, 1
+    mov          r8, rcx
+    adc          r8, 0
+    lea          rbx, [rax - 1]
+    cmp          rsi, rbx
+    cmovb        rbx, rsi
+    lea          r10, [r8 - 1]
+    cmp          rbx, r10
+    cmovae       rbx, r10
+    lea          r10, [r11 - 2]
+    cmp          rbx, r10
+    cmovae       rbx, r10
+    cmp          rbx, r9
+    cmovae       rbx, r9
+    mov          r10d, 1
+    mov          r9d, 1
+    cmp          rbx, 7
+    jbe          .L2
+    inc          rbx
+    mov          r9d, ebx
+    and          r9d, 7
+    mov          r14d, 8
+    cmovne       r14, r9
+    sub          rbx, r14
+    lea          r9, [rbx + 1]
+    xor          r14d, r14d
+.L1:
+    movups       xmm0, xmmword ptr [rdi + 4*r14]
+    movups       xmm1, xmmword ptr [rdi + 4*r14 + 4]
+    addps        xmm1, xmm0
+    movups       xmm0, xmmword ptr [rdi + 4*r14 + 8]
+    addps        xmm0, xmm1
+    movups       xmm1, xmmword ptr [rdi + 4*r14 + 16]
+    movups       xmm2, xmmword ptr [rdi + 4*r14 + 20]
+    addps        xmm2, xmm1
+    movups       xmm1, xmmword ptr [rdi + 4*r14 + 24]
+    addps        xmm1, xmm2
+    movups       xmmword ptr [rdx + 4*r14 + 4], xmm0
+    movups       xmmword ptr [rdx + 4*r14 + 20], xmm1
+    add          r14, 8
+    cmp          rbx, r14
+    jne          .L1
+.L2:
+    dec          r9
+    mov          rbx, r8
+    neg          rbx
+    sub          r10, r11
+    mov          r11, rax
+    neg          r11
+    mov          r14, rsi
+    neg          r14
+.L3:
+    cmp          rsi, r9
+    je           .L7
+    lea          r15, [r11 + r9]
+    cmp          r15, -1
+    je           .L8
+    lea          r15, [r10 + r9]
+    cmp          r15, -1
+    je           .L5
+    lea          r15, [rbx + r9]
+    cmp          r15, -1
+    je           .L6
+    movss        xmm0, dword ptr [rdi + 4*r9]
+    addss        xmm0, dword ptr [rdi + 4*r9 + 4]
+    addss        xmm0, dword ptr [rdi + 4*r9 + 8]
+    movss        dword ptr [rdx + 4*r9 + 4], xmm0
+    lea          r15, [r14 + r9]
+    inc          r15
+    inc          r9
+    cmp          r15, -2
+    jne          .L3
+.L4:
+    pop          rbx
+    pop          r14
+    pop          r15
+    ret
+.L5:
+    add          r9, 2
+    lea          rdx, [rip + .Ldata26]
+    mov          rdi, r9
+    call         qword ptr [rip + core::panicking::panic_bounds_check]
+.L6:
+    lea          rdx, [rip + .Ldata27]
+    mov          rdi, r8
+    mov          rsi, rcx
+    call         qword ptr [rip + core::panicking::panic_bounds_check]
+.L7:
+    lea          rdx, [rip + .Ldata24]
+    mov          rdi, r9
+    call         qword ptr [rip + core::panicking::panic_bounds_check]
+.L8:
+    lea          rdx, [rip + .Ldata25]
+    mov          rdi, rax
+    call         qword ptr [rip + core::panicking::panic_bounds_check]

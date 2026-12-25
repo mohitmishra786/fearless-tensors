@@ -1,0 +1,67 @@
+gather:
+    stp          x29, x30, [sp, #-16]!
+    mov          x29, sp
+    ldr          x8, [x0, #16]
+    cmp          x8, x2
+    b.hi         .L7
+    ldr          x8, [x0, #8]
+    cbz          x8, .L1
+    lsl          x9, x8, #2
+    ldr          x10, [x0]
+    sub          x8, x9, #4
+    cmp          x8, #12
+    b.hs         .L2
+    mov          w0, wzr
+    mov          x8, x10
+    b            .L4
+.L1:
+    mov          w0, wzr
+    ldp          x29, x30, [sp], #16
+    ret
+.L2:
+    lsr          x8, x8, #2
+    mov          w11, wzr
+    mov          w13, wzr
+    mov          w14, wzr
+    mov          w16, wzr
+    add          x17, x10, #8
+    add          x12, x8, #1
+    and          x15, x12, #0x7ffffffffffffffc
+    and          x18, x12, #0x7ffffffffffffffc
+    add          x8, x10, x15, lsl #2
+.L3:
+    ldp          w0, w2, [x17, #-8]
+    ldp          w3, w4, [x17], #16
+    subs         x18, x18, #4
+    ldr          w0, [x1, x0, lsl #2]
+    ldr          w2, [x1, x2, lsl #2]
+    ldr          w3, [x1, x3, lsl #2]
+    ldr          w4, [x1, x4, lsl #2]
+    add          w11, w0, w11
+    add          w13, w2, w13
+    add          w14, w3, w14
+    add          w16, w4, w16
+    b.ne         .L3
+    add          w11, w13, w11
+    add          w13, w16, w14
+    cmp          x12, x15
+    add          w0, w13, w11
+    b.eq         .L6
+.L4:
+    add          x9, x10, x9
+.L5:
+    ldr          w10, [x8], #4
+    cmp          x8, x9
+    ldr          w10, [x1, x10, lsl #2]
+    add          w0, w10, w0
+    b.ne         .L5
+.L6:
+    ldp          x29, x30, [sp], #16
+    ret
+.L7:
+    adrp         x0, .Ldata49
+    add          x0, x0, :lo12:.Ldata49
+    adrp         x2, .Ldata51
+    add          x2, x2, :lo12:.Ldata51
+    mov          w1, #39
+    bl           core::panicking::panic

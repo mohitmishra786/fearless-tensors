@@ -1,0 +1,39 @@
+# What tools/capture.py stores under results/ch06.
+[[run]]
+bin = "lines"
+
+[[run]]
+bin = "sets"
+
+[[run]]
+bin = "zeros"
+
+[[asm]]
+name = "ijp"
+function = "ijp"
+
+[[asm]]
+name = "ipj"
+function = "ipj"
+
+[[asm]]
+name = "jpi"
+function = "jpi"
+
+[[asm]]
+name = "ijp-loop"
+function = "ijp"
+from = "^\\.L3:"
+until = "mov +r11, r13"
+
+[[asm]]
+name = "ipj-loop"
+function = "ipj"
+from = "^\\.L4:"
+until = "mov +r13, qword"
+
+[[asm]]
+name = "jpi-loop"
+function = "jpi"
+from = "^\\.L3:"
+until = "mov +r10, r12"

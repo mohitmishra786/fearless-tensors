@@ -1,0 +1,8 @@
+error: Undefined Behavior: memory access failed: attempting to access 4
+    bytes, but got alloc1+0x18 which is at or beyond the end of the
+    allocation of size 24 bytes
+   --> matrixmultiply-0.3.11/src/packing.rs:144:21
+    |
+144 |             copy_nonoverlapping(a_elt, pack.add(p), 1);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |

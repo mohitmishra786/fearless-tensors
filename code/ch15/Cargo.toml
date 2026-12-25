@@ -1,0 +1,17 @@
+[package]
+name = "ch15"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+starter = [] # test the starter files of the exercises
+
+[dependencies]
+bench.workspace = true
+tensor.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,12 @@
+percent of the peak, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+n     EPYC, rows  chapter 7   new  Neoverse, rows  chapter 7   new
+16           8 %        9 %  16 %            16 %       15 %  17 %
+32          11 %       15 %  30 %            24 %       25 %  37 %
+64          15 %       21 %  53 %            29 %       33 %  53 %
+128         18 %       25 %  68 %            33 %       37 %  69 %
+256         19 %       28 %  79 %            33 %       39 %  76 %
+1024        18 %       28 %  72 %            33 %       39 %  80 %
+1040        18 %       28 %  81 %            33 %       39 %  78 %
+3088         9 %       29 %  86 %            26 %       39 %  80 %

@@ -1,0 +1,10 @@
+error[E0499]: cannot borrow `table` as mutable more than once at a time
+  --> code/ch02/compile_fail/two_columns.rs:25:24
+   |
+24 |     let mut a = column(&mut table, 4, 1);
+   |                        ---------- first mutable borrow occurs here
+25 |     let mut b = column(&mut table, 4, 3);
+   |                        ^^^^^^^^^^ second mutable borrow occurs here
+26 |     for i in 0..3 {
+27 |         std::mem::swap(a.at(i), b.at(i));
+   |                        - first borrow later used here

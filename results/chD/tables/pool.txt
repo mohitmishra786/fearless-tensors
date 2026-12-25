@@ -1,0 +1,9 @@
+pool.rs
+
+run: block
+  needs   the workers use `job` until `running` is 0. We wait for that
+          before we return or panic, and `f` lives longer than this
+          call. Nothing between here and there can panic.
+  who     `run` itself, with a guard that waits even in a panic
+  gain    a job starts in 1.7 microseconds, and in 92.7 with new threads
+          (chapter 10)

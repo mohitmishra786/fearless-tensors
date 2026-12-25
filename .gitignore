@@ -1,0 +1,10 @@
+/target/
+/build/
+/models/
+/emulators/
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+__pycache__/
+.DS_Store
+*.profraw

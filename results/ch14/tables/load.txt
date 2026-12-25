@@ -1,0 +1,11 @@
+milliseconds for 64 MiB of f32 that the system has in memory
+AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+version                 EPYC  Neoverse
+read                  57.499    24.589
+read into old memory  24.097     4.750
+read and copy         96.937    47.492
+map                    0.008     0.004
+map and look at all    2.590     2.618
+look at all            2.695     2.190

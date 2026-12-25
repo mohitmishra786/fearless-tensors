@@ -1,0 +1,2 @@
+SUMMARY: ThreadSanitizer: data race code/ch03/src/bin/planted.rs:104:30
+    in planted::race::{closure#0}::{closure#0}

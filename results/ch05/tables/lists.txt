@@ -1,0 +1,9 @@
+AMD EPYC 7763, cycles per element
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+length  expected  with check  expected  without
+128         2.40        2.44      1.70     1.73
+256         2.70        2.73      2.35     2.30
+512         2.85        2.87      2.67     2.66
+1024        2.92        2.94      2.84     2.82
+4096        2.98        3.00      2.96     2.97

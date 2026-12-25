@@ -1,0 +1,10 @@
+microseconds for a token, mean of 200
+AMD EPYC 7763, split: 4 threads
+rustc 1.100.1, target-cpu generic, profile release
+
+products of    f32  f32 split  8 bits  8 bits split
+attention      346        274     144           215
+hidden         657        309     243           187
+scores       1,647        582     643           314
+rest           248        338     164           262
+together     2,898      1,503   1,194           979

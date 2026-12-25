@@ -1,0 +1,16 @@
+cpu.rs
+
+dot: block
+  needs   a `Cpu` with this level comes from `detect`, which has found
+          AVX2 and FMA.
+  who     `Cpu::detect`, the only way to this level
+  gain    0.170 cycles for an element, and 0.382 without it (chapter 8)
+run: block
+  needs   as in `dot`, this level is the proof.
+  who     the same
+  gain    exp takes 2.62 cycles, and 4.92 without it (chapter 12)
+add_block: 2 blocks
+  needs   as in `dot`, this level is the proof.
+  needs   the same for NEON.
+  who     the same
+  gain    n = 1040: 81 % of the peak, and 28 % before (chapter 9)

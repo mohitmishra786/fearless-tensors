@@ -1,0 +1,19 @@
+# cpu: AMD EPYC 9V45 96-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 49152 bytes
+# L2: 1048576 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# target-cpu: generic
+# profile: release
+# commit: 01e9e19b7d9155fdc649f23fb3da19684e158469
+# date: 2026-12-25
+# rustc: nightly-2026-12-20
+# sve: 
+what,version,n,ghz,median_ns,low_ns,high_ns
+dot,library,3072,4.5267,86.912,86.792,88.344
+dot,portable,3072,4.5275,89.217,89.171,90.445
+dot,avx512,3072,4.5233,45.938,45.801,46.463
+dot,portable avx512,3072,4.5214,45.605,45.573,46.191
+bytes,AvxVnni,524288,4.5257,12618.500,12612.875,12636.625

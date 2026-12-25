@@ -1,0 +1,279 @@
+axpy_chunks:
+    sub          rsp, 24
+    cmp          rdi, rdx
+    ja           .L7
+    cmp          rdi, r8
+    ja           .L8
+    movabs       rdx, 2305843009213693944
+    mov          eax, edi
+    and          eax, 7
+    mov          r8, rdi
+    shr          r8, 3
+    je           .L5
+    cmp          rdi, 32
+    jae          .L1
+    xor          r9d, r9d
+    jmp          .L3
+.L1:
+    lea          r9, [rdx + 4]
+    and          r9, r8
+    movaps       xmmword ptr [rsp], xmm0
+    shufps       xmm0, xmm0, 0
+    xor          r10d, r10d
+    mov          r11, r9
+.L2:
+    movss        xmm2, dword ptr [rcx + r10 + 108]
+    movss        xmm3, dword ptr [rcx + r10 + 76]
+    unpcklps     xmm3, xmm2
+    movss        xmm2, dword ptr [rcx + r10 + 44]
+    movss        xmm7, dword ptr [rcx + r10]
+    movss        xmm6, dword ptr [rcx + r10 + 4]
+    movss        xmm8, dword ptr [rcx + r10 + 8]
+    movss        xmm9, dword ptr [rcx + r10 + 12]
+    unpcklps     xmm9, xmm2
+    movlhps      xmm9, xmm3
+    movss        xmm2, dword ptr [rcx + r10 + 104]
+    movss        xmm3, dword ptr [rcx + r10 + 72]
+    unpcklps     xmm3, xmm2
+    movss        xmm2, dword ptr [rcx + r10 + 40]
+    unpcklps     xmm8, xmm2
+    movlhps      xmm8, xmm3
+    movss        xmm2, dword ptr [rcx + r10 + 96]
+    movss        xmm3, dword ptr [rcx + r10 + 64]
+    unpcklps     xmm3, xmm2
+    movss        xmm2, dword ptr [rcx + r10 + 32]
+    unpcklps     xmm7, xmm2
+    movlhps      xmm7, xmm3
+    movss        xmm2, dword ptr [rcx + r10 + 100]
+    movss        xmm3, dword ptr [rcx + r10 + 68]
+    unpcklps     xmm3, xmm2
+    movss        xmm2, dword ptr [rcx + r10 + 36]
+    unpcklps     xmm6, xmm2
+    movlhps      xmm6, xmm3
+    movss        xmm2, dword ptr [rsi + r10 + 100]
+    movss        xmm4, dword ptr [rsi + r10 + 68]
+    unpcklps     xmm4, xmm2
+    movss        xmm5, dword ptr [rsi + r10 + 36]
+    movss        xmm3, dword ptr [rsi + r10]
+    movss        xmm2, dword ptr [rsi + r10 + 4]
+    unpcklps     xmm2, xmm5
+    movlhps      xmm2, xmm4
+    movss        xmm4, dword ptr [rsi + r10 + 8]
+    movss        xmm5, dword ptr [rsi + r10 + 12]
+    movss        xmm10, dword ptr [rsi + r10 + 96]
+    movss        xmm11, dword ptr [rsi + r10 + 64]
+    unpcklps     xmm11, xmm10
+    movss        xmm10, dword ptr [rsi + r10 + 32]
+    unpcklps     xmm3, xmm10
+    movlhps      xmm3, xmm11
+    movss        xmm10, dword ptr [rsi + r10 + 104]
+    movss        xmm11, dword ptr [rsi + r10 + 72]
+    unpcklps     xmm11, xmm10
+    movss        xmm10, dword ptr [rsi + r10 + 40]
+    unpcklps     xmm4, xmm10
+    movlhps      xmm4, xmm11
+    movss        xmm10, dword ptr [rsi + r10 + 108]
+    movss        xmm11, dword ptr [rsi + r10 + 76]
+    unpcklps     xmm11, xmm10
+    movss        xmm10, dword ptr [rsi + r10 + 44]
+    unpcklps     xmm5, xmm10
+    movlhps      xmm5, xmm11
+    mulps        xmm5, xmm0
+    addps        xmm5, xmm9
+    mulps        xmm4, xmm0
+    addps        xmm4, xmm8
+    mulps        xmm3, xmm0
+    addps        xmm3, xmm7
+    mulps        xmm2, xmm0
+    addps        xmm2, xmm6
+    movss        xmm6, dword ptr [rcx + r10 + 124]
+    movss        xmm7, dword ptr [rcx + r10 + 92]
+    unpcklps     xmm7, xmm6
+    movss        xmm6, dword ptr [rcx + r10 + 60]
+    movss        xmm8, dword ptr [rcx + r10 + 28]
+    unpcklps     xmm8, xmm6
+    movlhps      xmm8, xmm7
+    movss        xmm6, dword ptr [rcx + r10 + 120]
+    movss        xmm7, dword ptr [rcx + r10 + 88]
+    unpcklps     xmm7, xmm6
+    movss        xmm6, dword ptr [rcx + r10 + 56]
+    movss        xmm10, dword ptr [rcx + r10 + 24]
+    unpcklps     xmm10, xmm6
+    movlhps      xmm10, xmm7
+    movss        xmm6, dword ptr [rcx + r10 + 112]
+    movss        xmm7, dword ptr [rcx + r10 + 80]
+    unpcklps     xmm7, xmm6
+    movss        xmm6, dword ptr [rcx + r10 + 48]
+    movss        xmm11, dword ptr [rcx + r10 + 16]
+    unpcklps     xmm11, xmm6
+    movlhps      xmm11, xmm7
+    movss        xmm6, dword ptr [rcx + r10 + 116]
+    movss        xmm7, dword ptr [rcx + r10 + 84]
+    unpcklps     xmm7, xmm6
+    movss        xmm6, dword ptr [rcx + r10 + 52]
+    movss        xmm13, dword ptr [rcx + r10 + 20]
+    unpcklps     xmm13, xmm6
+    movlhps      xmm13, xmm7
+    movss        xmm6, dword ptr [rsi + r10 + 116]
+    movss        xmm7, dword ptr [rsi + r10 + 84]
+    unpcklps     xmm7, xmm6
+    movss        xmm9, dword ptr [rsi + r10 + 52]
+    movss        xmm6, dword ptr [rsi + r10 + 20]
+    unpcklps     xmm6, xmm9
+    movlhps      xmm6, xmm7
+    movss        xmm7, dword ptr [rsi + r10 + 112]
+    movss        xmm9, dword ptr [rsi + r10 + 80]
+    unpcklps     xmm9, xmm7
+    movss        xmm12, dword ptr [rsi + r10 + 48]
+    movss        xmm1, dword ptr [rsi + r10 + 16]
+    unpcklps     xmm1, xmm12
+    movlhps      xmm1, xmm9
+    movss        xmm9, dword ptr [rsi + r10 + 120]
+    movss        xmm12, dword ptr [rsi + r10 + 88]
+    unpcklps     xmm12, xmm9
+    movss        xmm14, dword ptr [rsi + r10 + 56]
+    movss        xmm9, dword ptr [rsi + r10 + 24]
+    unpcklps     xmm9, xmm14
+    movlhps      xmm9, xmm12
+    movss        xmm12, dword ptr [rsi + r10 + 124]
+    movss        xmm14, dword ptr [rsi + r10 + 92]
+    unpcklps     xmm14, xmm12
+    movss        xmm15, dword ptr [rsi + r10 + 60]
+    movss        xmm12, dword ptr [rsi + r10 + 28]
+    unpcklps     xmm12, xmm15
+    movlhps      xmm12, xmm14
+    mulps        xmm12, xmm0
+    addps        xmm12, xmm8
+    mulps        xmm9, xmm0
+    addps        xmm9, xmm10
+    mulps        xmm1, xmm0
+    addps        xmm1, xmm11
+    mulps        xmm6, xmm0
+    addps        xmm6, xmm13
+    movaps       xmm10, xmm5
+    movlhps      xmm10, xmm4
+    movaps       xmm8, xmm3
+    unpcklps     xmm8, xmm2
+    shufps       xmm8, xmm10, 36
+    movaps       xmm11, xmm12
+    movlhps      xmm11, xmm9
+    movaps       xmm10, xmm1
+    unpcklps     xmm10, xmm6
+    shufps       xmm10, xmm11, 36
+    movaps       xmm13, xmm4
+    unpcklps     xmm13, xmm5
+    movaps       xmm11, xmm2
+    shufps       xmm11, xmm3, 17
+    shufps       xmm11, xmm13, 226
+    movaps       xmm13, xmm9
+    unpcklps     xmm13, xmm12
+    movaps       xmm14, xmm6
+    shufps       xmm14, xmm1, 17
+    shufps       xmm14, xmm13, 226
+    movaps       xmm13, xmm5
+    unpckhpd     xmm13, xmm4
+    movaps       xmm15, xmm3
+    unpckhps     xmm15, xmm2
+    shufps       xmm15, xmm13, 36
+    movaps       xmm13, xmm12
+    unpckhpd     xmm13, xmm9
+    movaps       xmm7, xmm1
+    unpckhps     xmm7, xmm6
+    shufps       xmm7, xmm13, 36
+    unpckhps     xmm4, xmm5
+    shufps       xmm2, xmm3, 51
+    shufps       xmm2, xmm4, 226
+    unpckhps     xmm9, xmm12
+    shufps       xmm6, xmm1, 51
+    shufps       xmm6, xmm9, 226
+    movups       xmmword ptr [rcx + r10 + 112], xmm6
+    movups       xmmword ptr [rcx + r10 + 96], xmm2
+    movups       xmmword ptr [rcx + r10 + 80], xmm7
+    movups       xmmword ptr [rcx + r10 + 64], xmm15
+    movups       xmmword ptr [rcx + r10 + 48], xmm14
+    movups       xmmword ptr [rcx + r10 + 32], xmm11
+    movups       xmmword ptr [rcx + r10 + 16], xmm10
+    movups       xmmword ptr [rcx + r10], xmm8
+    sub          r10, -128
+    add          r11, -4
+    jne          .L2
+    cmp          r8, r9
+    movaps       xmm0, xmmword ptr [rsp]
+    je           .L5
+.L3:
+    movaps       xmm1, xmm0
+    shufps       xmm1, xmm0, 0
+    sub          r8, r9
+    shl          r9, 5
+    or           r9, 16
+.L4:
+    movups       xmm3, xmmword ptr [rsi + r9 - 16]
+    mulps        xmm3, xmm1
+    movups       xmm2, xmmword ptr [rcx + r9 - 16]
+    addps        xmm2, xmm3
+    movups       xmm3, xmmword ptr [rcx + r9]
+    movups       xmmword ptr [rcx + r9 - 16], xmm2
+    movups       xmm2, xmmword ptr [rsi + r9]
+    mulps        xmm2, xmm1
+    addps        xmm2, xmm3
+    movups       xmmword ptr [rcx + r9], xmm2
+    add          r9, 32
+    dec          r8
+    jne          .L4
+.L5:
+    test         rax, rax
+    je           .L6
+    and          rdi, rdx
+    movss        xmm1, dword ptr [rsi + 4*rdi]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rcx + 4*rdi]
+    movss        dword ptr [rcx + 4*rdi], xmm1
+    cmp          eax, 1
+    je           .L6
+    movss        xmm1, dword ptr [rsi + 4*rdi + 4]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rcx + 4*rdi + 4]
+    movss        dword ptr [rcx + 4*rdi + 4], xmm1
+    cmp          eax, 2
+    je           .L6
+    movss        xmm1, dword ptr [rsi + 4*rdi + 8]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rcx + 4*rdi + 8]
+    movss        dword ptr [rcx + 4*rdi + 8], xmm1
+    cmp          eax, 3
+    je           .L6
+    movss        xmm1, dword ptr [rsi + 4*rdi + 12]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rcx + 4*rdi + 12]
+    movss        dword ptr [rcx + 4*rdi + 12], xmm1
+    cmp          eax, 4
+    je           .L6
+    movss        xmm1, dword ptr [rsi + 4*rdi + 16]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rcx + 4*rdi + 16]
+    movss        dword ptr [rcx + 4*rdi + 16], xmm1
+    cmp          eax, 5
+    je           .L6
+    movss        xmm1, dword ptr [rsi + 4*rdi + 20]
+    mulss        xmm1, xmm0
+    addss        xmm1, dword ptr [rcx + 4*rdi + 20]
+    movss        dword ptr [rcx + 4*rdi + 20], xmm1
+    cmp          eax, 6
+    je           .L6
+    mulss        xmm0, dword ptr [rsi + 4*rdi + 24]
+    addss        xmm0, dword ptr [rcx + 4*rdi + 24]
+    movss        dword ptr [rcx + 4*rdi + 24], xmm0
+.L6:
+    add          rsp, 24
+    ret
+.L7:
+    lea          rcx, [rip + .Ldata18]
+    mov          rsi, rdi
+    xor          edi, edi
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L8:
+    lea          rcx, [rip + .Ldata17]
+    mov          rsi, rdi
+    xor          edi, edi
+    mov          rdx, r8
+    call         qword ptr [rip + core::slice::index::slice_index_fail]

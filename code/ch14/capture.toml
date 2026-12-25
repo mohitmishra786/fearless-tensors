@@ -1,0 +1,17 @@
+# What tools/capture.py stores under results/ch14.
+[[run]]
+bin = "trust"
+status = -6
+stderr = true
+
+[[run]]
+bin = "refused"
+
+[[run]]
+bin = "first_bytes"
+
+[[run]]
+bin = "changed"
+
+[[run]]
+bin = "shrunk"

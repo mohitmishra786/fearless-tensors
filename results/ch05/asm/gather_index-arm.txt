@@ -1,0 +1,27 @@
+gather_index:
+    stp          x29, x30, [sp, #-16]!
+    mov          x29, sp
+    cbz          x3, .L2
+    lsl          x10, x3, #2
+    mov          w8, wzr
+.L1:
+    ldr          w9, [x2], #4
+    cmp          x1, x9
+    b.ls         .L3
+    ldr          w9, [x0, x9, lsl #2]
+    subs         x10, x10, #4
+    add          w8, w9, w8
+    b.ne         .L1
+    mov          w0, w8
+    ldp          x29, x30, [sp], #16
+    ret
+.L2:
+    mov          w8, wzr
+    mov          w0, w8
+    ldp          x29, x30, [sp], #16
+    ret
+.L3:
+    adrp         x2, .Ldata20
+    add          x2, x2, :lo12:.Ldata20
+    mov          x0, x9
+    bl           core::panicking::panic_bounds_check

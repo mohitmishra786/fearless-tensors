@@ -1,0 +1,9 @@
+error: generic parameters may not be used in const operations
+ --> code/ch09/compile_fail/product.rs:1:52
+  |
+1 | fn tile<const L: usize, const V: usize>() -> [f32; L * V] {
+  |                                                    ^ cannot perform
+  |                                     const operation using `L`
+  |
+  = help: const parameters may only be used as standalone arguments
+          here, i.e. `L`

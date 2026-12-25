@@ -1,0 +1,20 @@
+# What tools/capture.py stores under results/ch13.
+[[run]]
+bin = "saturate"
+
+[[run]]
+bin = "steps"
+
+[[run]]
+bin = "outlier"
+
+[[run]]
+bin = "halves"
+
+[[run]]
+bin = "errors"
+
+[[compile_fail]]
+name = "other_scale"
+code = "E0451"
+until = "^error: aborting"

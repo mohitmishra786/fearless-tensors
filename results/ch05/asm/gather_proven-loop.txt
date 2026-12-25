@@ -1,0 +1,13 @@
+.L3:
+    ldp          w0, w2, [x17, #-8]
+    ldp          w3, w4, [x17], #16
+    subs         x18, x18, #4
+    ldr          w0, [x1, x0, lsl #2]
+    ldr          w2, [x1, x2, lsl #2]
+    ldr          w3, [x1, x3, lsl #2]
+    ldr          w4, [x1, x4, lsl #2]
+    add          w11, w0, w11
+    add          w13, w2, w13
+    add          w14, w3, w14
+    add          w16, w4, w16
+    b.ne         .L3

@@ -1,0 +1,6 @@
+rustc 1.100.1, target-cpu generic, profile release
+
+processor      one reading  smallest step  cycles per ns
+AMD EPYC 7763        28 ns          30 ns           3.25
+Neoverse-N2          31 ns          32 ns           3.40
+Apple M1             27 ns          42 ns           2.75

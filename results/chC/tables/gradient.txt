@@ -1,0 +1,8 @@
+microseconds for one gradient
+AMD EPYC 7763, then Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+points  hidden  by hand     tape  ratio  Neoverse, by hand     tape
+1           16      3.1      5.4   1.76                2.5      4.5
+256         16    101.8    111.0   1.09               81.1    103.5
+256        256    609.7  1,331.6   2.18              582.8  1,063.8

@@ -1,0 +1,33 @@
+.L1:
+    movss        xmm12, dword ptr [rsi + rax]
+    movss        xmm13, dword ptr [rsi + rax + 4]
+    movss        xmm11, dword ptr [rsi + rax + 8]
+    movss        xmm8, dword ptr [rsi + rax + 12]
+    shufps       xmm12, xmm12, 0
+    movups       xmm10, xmmword ptr [rcx + 2*rax]
+    movups       xmm9, xmmword ptr [rcx + 2*rax + 16]
+    movaps       xmm14, xmm12
+    mulps        xmm14, xmm10
+    addps        xmm0, xmm14
+    mulps        xmm12, xmm9
+    addps        xmm1, xmm12
+    shufps       xmm13, xmm13, 0
+    movaps       xmm12, xmm13
+    mulps        xmm12, xmm10
+    addps        xmm2, xmm12
+    mulps        xmm13, xmm9
+    addps        xmm3, xmm13
+    shufps       xmm11, xmm11, 0
+    movaps       xmm12, xmm11
+    mulps        xmm12, xmm10
+    addps        xmm4, xmm12
+    mulps        xmm11, xmm9
+    addps        xmm5, xmm11
+    shufps       xmm8, xmm8, 0
+    mulps        xmm10, xmm8
+    addps        xmm6, xmm10
+    mulps        xmm8, xmm9
+    addps        xmm7, xmm8
+    add          rax, 16
+    cmp          rdx, rax
+    jne          .L1

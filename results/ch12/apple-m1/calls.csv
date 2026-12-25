@@ -1,0 +1,22 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# rustc: 1.100.1
+# target-cpu: generic
+# profile: release
+# commit: 516112ac5cbdf33e4eee5e99bec02391ab6f76c9
+# date: 2026-12-25
+version,n,ghz,median_ns,low_ns,high_ns
+generic,16,2.7988,5.722,5.424,5.959
+dyn for each element,16,2.7631,20.007,19.127,21.767
+dyn for the slice,16,2.6056,5.682,5.376,5.903
+generic,1024,2.7385,60.272,58.665,67.159
+dyn for each element,1024,2.9567,1153.320,1089.520,1229.492
+dyn for the slice,1024,2.9431,56.946,56.793,57.973
+index,16384,2.7052,64489.500,61885.500,70333.500
+row,16384,2.7389,3317.062,3194.000,3736.328
+column,16384,2.7152,4282.547,4147.141,4740.875

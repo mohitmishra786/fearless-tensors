@@ -1,0 +1,7 @@
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+product, n = 1024    loops    time  cycles per step
+AMD EPYC 7763      i, j, p  8.33 s            25.24
+AMD EPYC 7763      i, p, j  0.12 s             0.36
+Neoverse-N2        i, j, p  2.37 s             7.50
+Neoverse-N2        i, p, j  0.13 s             0.40

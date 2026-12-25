@@ -1,0 +1,59 @@
+smooth_windows:
+    test         rcx, rcx
+    je           .L3
+    dec          rcx
+    movabs       r8, 4611686018427387903
+    and          r8, rcx
+    xor          eax, eax
+    sub          rsi, 2
+    cmovae       rax, rsi
+    cmp          r8, rax
+    cmovb        rax, r8
+    test         rax, rax
+    je           .L6
+    cmp          rax, 8
+    jae          .L1
+    xor          ecx, ecx
+    jmp          .L4
+.L1:
+    movabs       rcx, 2305843009213693944
+    and          rcx, rax
+    lea          r8, [4*rax]
+    movabs       rsi, 9223372036854775776
+    and          rsi, r8
+    xor          r8d, r8d
+.L2:
+    movups       xmm0, xmmword ptr [rdi + r8]
+    movups       xmm1, xmmword ptr [rdi + r8 + 4]
+    addps        xmm1, xmm0
+    movups       xmm0, xmmword ptr [rdi + r8 + 8]
+    addps        xmm0, xmm1
+    movups       xmm1, xmmword ptr [rdi + r8 + 16]
+    movups       xmm2, xmmword ptr [rdi + r8 + 20]
+    addps        xmm2, xmm1
+    movups       xmm1, xmmword ptr [rdi + r8 + 24]
+    addps        xmm1, xmm2
+    movups       xmmword ptr [rdx + r8 + 4], xmm0
+    movups       xmmword ptr [rdx + r8 + 20], xmm1
+    add          r8, 32
+    cmp          rsi, r8
+    jne          .L2
+    jmp          .L5
+.L3:
+    push         rax
+    lea          rcx, [rip + .Ldata38]
+    mov          edi, 1
+    xor          esi, esi
+    xor          edx, edx
+    call         qword ptr [rip + core::slice::index::slice_index_fail]
+.L4:
+    movss        xmm0, dword ptr [rdi + 4*rcx]
+    addss        xmm0, dword ptr [rdi + 4*rcx + 4]
+    addss        xmm0, dword ptr [rdi + 4*rcx + 8]
+    movss        dword ptr [rdx + 4*rcx + 4], xmm0
+    inc          rcx
+.L5:
+    cmp          rax, rcx
+    jne          .L4
+.L6:
+    ret

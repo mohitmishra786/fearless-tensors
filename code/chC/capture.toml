@@ -1,0 +1,14 @@
+# What tools/capture.py stores under results/chC.
+[[run]]
+bin = "numeric"
+
+[[run]]
+bin = "train"
+
+[[compile_fail]]
+name = "shared"
+code = "E0594"
+
+[[compile_fail]]
+name = "exclusive"
+code = "E0499"

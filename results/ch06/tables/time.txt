@@ -1,0 +1,10 @@
+AMD EPYC 7763
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+cycles per step  n = 32  n = 256  n = 272  n = 1024  n = 1040
+ijp                6.65    11.41    11.25     25.24     12.08
+jip                8.68    11.58    11.37     26.04     12.05
+ipj                1.00     0.38     0.38      0.36      0.36
+pij                0.99     0.39     0.39      0.36      0.36
+jpi                2.08     8.88     2.78     40.63      8.77
+pji                2.06     8.75     2.73     40.62      8.73

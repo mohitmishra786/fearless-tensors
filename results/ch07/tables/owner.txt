@@ -1,0 +1,8 @@
+microseconds per product, with new or kept memory
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+n     AMD EPYC 7763     kept  Neoverse-N2      kept
+16             0.99     0.96         0.95      0.91
+64             24.6     24.5         28.5      28.4
+256          1154.2   1157.5       1564.4    1565.3
+1040        77153.6  76968.1     104591.6  104365.7

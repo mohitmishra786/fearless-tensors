@@ -1,0 +1,11 @@
+try  2: [9, 21, 13] still fails
+try  4: [4, 21, 13] still fails
+try  6: [2, 21, 13] still fails
+try  8: [1, 21, 13] still fails
+try 13: [1, 10, 13] still fails
+try 19: [1, 9, 13] still fails
+try 27: [1, 9, 6] still fails
+try 35: [1, 9, 3] still fails
+try 43: [1, 9, 1] still fails
+smallest: [1, 9, 1], after 52 tries
+[0, 0] is 1.0541955e0, expected 1.2317038989536115e0 within 1.7e-6

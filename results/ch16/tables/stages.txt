@@ -1,0 +1,16 @@
+tokens per second, 100 tokens after an empty prompt
+AMD EPYC 7763, Neoverse-N2, Apple M1
+rustc 1.100.1, target-cpu generic, profile release
+split: 4, 4 and 3 threads
+
+stage                               EPYC  Neoverse     M1
+loops of chapter 1, no cache         3.2       3.0    2.6
+loops of chapter 1                    65        61     51
+dot, for every processor             294       466    461
+dot, for this processor              349       523    498
+dot, rows split                      735     1,014    415
+dot, only large products split       642       966    460
+dot, rows split, patient threads     747     1,071    461
+8 bits                               868     1,387  1,040
+8 bits, rows split                 1,166     1,638    678
+8 bits, only large products split  1,076     1,811    705

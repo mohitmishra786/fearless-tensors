@@ -1,0 +1,6 @@
+cycles per element, 1024 elements, AMD EPYC 7763 and Neoverse-N2
+rustc 1.100.1, target-cpu generic, profile release, one thread
+
+replace negative numbers by 0  EPYC  Neoverse
+with max                       0.13      0.31
+with if                        1.51      0.31

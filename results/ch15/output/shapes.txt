@@ -1,0 +1,5 @@
+                      15M          7B
+attention          331776    67108864
+hidden part        663552   135266304
+keys, all           73728    16777216
+cache, MiB              3        4096
